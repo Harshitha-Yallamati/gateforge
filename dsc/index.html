@@ -403,7 +403,7 @@ const passMark=()=>Math.round(PT().q*(QPCT[S.cfg.cat]||40)/100);
 
 /* ---------- state ---------- */
 const KEYS=['fm','tt','cfg','topics','plan','hours','attempts','bank','marks','mocks','notes','cards','tasks','pidx'];
-const DEF=()=>({cfg:{exam:'2026-12-26',examSet:false,start:'2026-12-12',goal:6,post:'sgt',sa:'mat',pgt:'mat',cat:'oc',name:'',theme:'light',mig:1},topics:{},plan:{},hours:{},attempts:[],bank:[],marks:{bm:[],mis:[]},mocks:[],notes:{},cards:{custom:[],st:{}},tasks:{},pidx:[],fm:{m:{},b:{}},tt:null});
+const DEF=()=>({cfg:{exam:'2026-12-26',examSet:false,start:'2026-12-12',goal:6,post:'sa',sa:'mat',pgt:'mat',cat:'oc',name:'',theme:'light',mig:1},topics:{},plan:{},hours:{},attempts:[],bank:[],marks:{bm:[],mis:[]},mocks:[],notes:{},cards:{custom:[],st:{}},tasks:{},pidx:[],fm:{m:{},b:{}},tt:null});
 let S=DEF();const stamp={};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 for(const k of KEYS){const r=LS.get('ap_'+k);if(r){try{const o=JSON.parse(r);S[k]=o.v;stamp[k]=o.t}catch(e){}}}
