@@ -396,6 +396,7 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 @media(max-width:900px){.chwrap{grid-template-columns:minmax(0,1fr)}.chlist{position:static;max-height:none}}
 /* ---------- v2 home ---------- */
 .h2top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:20px;align-items:center;margin:6px 0 18px}
+.h2full{grid-template-columns:1fr}.h2full .dmot{min-height:240px}.h2full .dm-art{max-height:300px}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
 .h2top h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin:14px 0 10px}
@@ -771,7 +772,7 @@ V.dashboard=()=>{const P=planInfo();const d=Math.max(0,Math.min(P.N-1,P.di));con
  const day=P.di<0?0:Math.min(P.N,P.di+1);const r=30,C=2*Math.PI*r;const ph=P.di<0?'Starts '+fmtD(S.cfg.start):P.di>=P.N?'Plan complete':PH[P.cur][0]+' Phase';
  const hrsOf=tk=>{if(!tk.topic)return 1;const c=SUBCAT(tk.topic.s)[0];return c==='cs'?2.5:c==='ma'?2:1.5};
  const row=tk=>{const isT=!!tk.topic;const ck=isT?isDone(tk.topic.id):!!S.tasks[T.date+'|'+tk.k];const [c,l]=isT?SUBCAT(tk.topic.s):['ot','Practice'];const txt=isT?`${tk.topic.n}`:tk.txt;return`<li><input type="checkbox" ${ck?'checked':''} data-act="${isT?'topicDone':'taskDone'}" data-id="${isT?tk.topic.id:T.date+'|'+tk.k}" aria-label="Mark done"><span class="chip ${c}">${l}</span><span class="tx ${ck?'done':''}">${esc(txt)}${isT?` <span class="mute">· ${esc(SB[tk.topic.s].n)}</span>`:''}</span><span class="hr">${ic('clock')}${hrsOf(tk)} h</span></li>`};
- return`<section class="h2top"><div><div class="dt">${ic('cal')}${new Date(today()+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div><h1>${greet}${nm?', '+esc(nm):''}! 👋</h1><p>Let's stay consistent and get closer to your GATE goal.${nm?'':' <a href="#setup">Add your name</a>'}</p></div><section class="dmot" id="dmot" aria-label="Daily Motivation">${dmotHtml()}</section></section>
+ return`<section class="h2top h2full"><section class="dmot" id="dmot" aria-label="Daily Motivation">${dmotHtml()}</section></section>
  <select id="hSub" hidden>${subjOpts(T.tasks[0]&&T.tasks[0].topic?T.tasks[0].topic.s:'c')}</select>
  <div class="home2"><section class="panel"><div class="ph"><h2>${ic('clip')}Today's Subjects</h2><a href="#plan">View Study Plan →</a></div><ul class="subs">${T.tasks.map(row).join('')||'<li style="display:block">Nothing planned today. Sit a past paper or revise.</li>'}</ul>
   <div class="notes2">${od.length?`<div class="note"><span>${od.length} topic${od.length>1?'s':''} carried over from earlier days</span><button class="sm" data-act="resched">Reschedule</button></div>`:''}${dr.length?`<div class="note"><span>${dr.length} revision${dr.length>1?'s':''} due today</span><a href="#revision">Revise now</a></div>`:''}</div></section>
