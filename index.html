@@ -396,7 +396,8 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 @media(max-width:900px){.chwrap{grid-template-columns:minmax(0,1fr)}.chlist{position:static;max-height:none}}
 /* ---------- v2 home ---------- */
 .h2top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:20px;align-items:center;margin:6px 0 18px}
-.h2full{grid-template-columns:1fr}.h2full .dmot{min-height:240px}.h2full .dm-art{max-height:300px}
+.h2full{grid-template-columns:1fr;margin-top:0}.h2full .dmot{height:clamp(170px,15vw,230px);min-height:0}.h2full .dmot .dm-art{height:100%;max-height:none;object-fit:contain;object-position:right center}.dmot:has(.dm-art){background:#fcf3ff}
+.side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
 .h2top h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin:14px 0 10px}
@@ -451,7 +452,7 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .dmot blockquote{margin:12px 0 0;font:700 clamp(22px,2.2vw,32px)/1.15 Caveat,cursive;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .dmot cite{display:block;margin-top:10px;font:500 15px Inter;font-style:normal;opacity:.9}
 .dm-cr{position:absolute;right:14px;bottom:10px;font-size:12px;opacity:.85}.dm-cr a{color:#fff}
-@media(max-width:640px){.dmot{min-height:200px;border-radius:16px}.dm-in{padding:18px 18px 36px}.dm-cr{left:20px;right:auto}}
+@media(max-width:640px){.h2full .dmot{height:auto;min-height:200px}.dmot{min-height:200px;border-radius:16px}.dm-in{padding:18px 18px 36px}.dm-cr{left:20px;right:auto}}
 .motiv svg{display:block;width:100%;height:100%}
 .motiv img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;object-position:88% 50%}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -713,7 +714,7 @@ const CONNAV=[['syl/cs','CS & IT','code'],['syl/em','Engineering Mathematics','s
 const MORE=[['revision','Revision'],['pyq','Question Explorer'],['mistakes','Mistake Notebook'],['analytics','Progress & Analytics'],['resources','Resources'],['setup','Setup']];
 document.addEventListener('input',e=>{if(e.target.id==='gsearch')searchRes(e.target.value)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();$('#shell').classList.remove('navopen')}if(e.target.id==='gsearch'&&e.key==='Enter'){const a=$('#gpop a');if(a){a.click();if(!a.dataset.act)location.hash=a.getAttribute('href')}}if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();$('#gsearch').focus()}});
 const navA=([h,n,i])=>`<a href="#${h}" data-h="${h}">${ic(i||'dots')}<span>${n}</span></a>`;
-$('#nav').innerHTML=navA(NAV[0])+navA(['subjects','Subjects','layers'])+`<div class="sub">${[['subjects/cs','CS & IT','code'],['subjects/em','Engineering Mathematics','sigma'],['subjects/ga','General Aptitude','target']].map(navA).join('')}</div>`+navA(['syl/cs','Concepts','book'])+navA(['formulas/cs','Formulas','fx'])+NAV.slice(1).map(navA).join('')+`<details class="grp" id="moreGrp"><summary>${ic('dots')}<span>More</span>${ic('chev','chev')}</summary><div class="sub">${MORE.map(([h,n])=>`<a href="#${h}" data-h="${h}"><span>${n}</span></a>`).join('')}</div></details>`;
+$('#nav').innerHTML=navA(NAV[0])+navA(['subjects','Subjects','layers'])+`<div class="sub">${[['subjects/cs','CS & IT','code'],['subjects/em','Engineering Maths','sigma'],['subjects/ga','General Aptitude','target']].map(navA).join('')}</div>`+navA(['syl/cs','Concepts','book'])+navA(['formulas/cs','Formulas','fx'])+NAV.slice(1).map(navA).join('')+`<details class="grp" id="moreGrp"><summary>${ic('dots')}<span>More</span>${ic('chev','chev')}</summary><div class="sub">${MORE.map(([h,n])=>`<a href="#${h}" data-h="${h}"><span>${n}</span></a>`).join('')}</div></details>`;
 const subjOpts=(sel,all)=>(all?`<option value="">All subjects</option>`:'')+SUBJ.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${esc(s.n)}</option>`).join('');
 const topicOpts=(s,sel,all)=>(all?`<option value="">All topics</option>`:'')+TOP.filter(t=>!s||t.s===s).map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(t.n)}</option>`).join('');
 const bar=(v,cls='')=>`<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
