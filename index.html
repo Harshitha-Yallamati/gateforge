@@ -440,6 +440,16 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .tt li.brk{background:light-dark(#fff3e6,#3a2a16);border-radius:10px;border-bottom:0}
 .home3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
 .motiv{border-radius:20px;overflow:hidden;position:relative;align-self:stretch;background:#2f2350}
+.dmot{position:relative;margin-top:20px;border-radius:22px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.dm-bg{position:absolute;inset:0;z-index:-2}.dm-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,14,48,.78),rgba(20,14,48,.35) 60%,rgba(20,14,48,.15)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%)}
+.dm-in{padding:34px 40px 44px;max-width:760px}
+.dm-tag{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px}
+.dm-tag svg{width:16px;height:16px;fill:none;stroke:#ffd36a;stroke-width:2}
+.dmot blockquote{margin:16px 0 0;font:700 clamp(24px,3vw,38px)/1.2 Caveat,cursive;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.dmot cite{display:block;margin-top:10px;font:500 15px Inter;font-style:normal;opacity:.9}
+.dm-cr{position:absolute;right:14px;bottom:10px;font-size:12px;opacity:.85}.dm-cr a{color:#fff}
+@media(max-width:640px){.dmot{min-height:220px;border-radius:16px}.dm-in{padding:22px 20px 38px}.dm-cr{left:20px;right:auto}}
 .motiv svg{display:block;width:100%;height:100%}
 .motiv img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;object-position:88% 50%}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -765,7 +775,9 @@ V.dashboard=()=>{const P=planInfo();const d=Math.max(0,Math.min(P.N-1,P.di));con
  <div class="home2"><section class="panel"><div class="ph"><h2>${ic('clip')}Today's Subjects</h2><a href="#plan">View Study Plan →</a></div><ul class="subs">${T.tasks.map(row).join('')||'<li style="display:block">Nothing planned today. Sit a past paper or revise.</li>'}</ul>
   <div class="notes2">${od.length?`<div class="note"><span>${od.length} topic${od.length>1?'s':''} carried over from earlier days</span><button class="sm" data-act="resched">Reschedule</button></div>`:''}${dr.length?`<div class="note"><span>${dr.length} revision${dr.length>1?'s':''} due today</span><a href="#revision">Revise now</a></div>`:''}</div></section>
  <section class="panel"><div class="ph"><h2>${ic('cal')}Today's Timetable</h2><span class="mute">Built from today's plan and your ${goal} h goal</span></div><ul class="tt">${timetable(T,goal)}</ul></section></div>
- <div class="home3"><div class="motiv">${motivImg()}</div><section class="panel"><div class="ph"><h2>${ic('bolt')}Quick Access</h2></div><div class="qa"><a href="#syl/cs"><span class="ic">${ic('book')}</span><b>Concepts</b><span>Key theory, easy notes & summaries</span></a><a href="#formulas"><span class="ic">${ic('fx')}</span><b>Formulas</b><span>Important formulas & shortcuts</span></a><a href="#papers"><span class="ic">${ic('file')}</span><b>PYQ Papers</b><span>Official GATE CS 2022 – 2026 papers</span></a><a href="#mock"><span class="ic">${ic('check')}</span><b>Mock Tests</b><span>Full-length & chapter-wise tests</span></a></div></section></div>`};
+ <div class="home3"><div class="motiv">${motivImg()}</div><section class="panel"><div class="ph"><h2>${ic('bolt')}Quick Access</h2></div><div class="qa"><a href="#syl/cs"><span class="ic">${ic('book')}</span><b>Concepts</b><span>Key theory, easy notes & summaries</span></a><a href="#formulas"><span class="ic">${ic('fx')}</span><b>Formulas</b><span>Important formulas & shortcuts</span></a><a href="#papers"><span class="ic">${ic('file')}</span><b>PYQ Papers</b><span>Official GATE CS 2022 – 2026 papers</span></a><a href="#mock"><span class="ic">${ic('check')}</span><b>Mock Tests</b><span>Full-length & chapter-wise tests</span></a></div></section></div>
+ <section class="dmot" id="dmot" aria-label="Daily Motivation">${dmotHtml()}</section>`};
+V.dashboard.after=()=>loadDM();
 function overview(){const done=TOP.filter(t=>isDone(t.id)).length;const ss=subjStats();const att=S.attempts.length,ok=S.attempts.filter(a=>a.ok).length;const best=S.mocks.length?Math.max(...S.mocks.map(m=>m.score)):null;const sw=strongWeak();const dr=dueRevs();
  return`<h1 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:16px">Your progress</h1><div class="stats">
   <div class="card stat"><div class="num">${pct(done,TOP.length)}%</div><div class="l">Syllabus done · ${done} of ${TOP.length} topics</div></div>
@@ -1158,6 +1170,14 @@ function render(){header();sprog();let h=(location.hash||'').slice(1);if(h.start
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(showRes&&showRes.v!==h&&!SCROLLRES)showRes=null;render();window.scrollTo(0,0)});
 setInterval(()=>{for(const el of $$('.qt[data-t]')){const id=el.dataset.t;if(qRes[id])continue;const s=Math.round((Date.now()-(qStart[id]||Date.now()))/1000);el.textContent=Math.floor(s/60)+':'+pad(s%60)}},1000);
 const HEROES=[['start-today','Start today.'],['make-it-happen','Make it happen.'],['build-what-matters','Build what matters.'],['rise-above','Rise above.'],['keep-going','Keep going.'],['stay-relentless','Stay relentless.'],['discipline-builds-freedom','Discipline builds freedom.'],['stay-hard','Stay hard. Keep going.']];
+/* ---------- Daily Motivation (Unsplash via /api/motivation) ---------- */
+const istDay=()=>new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+let DM=null;try{const c=JSON.parse(LS.get('gf_dmot')||'null');if(c&&c.date===istDay())DM=c}catch(e){}
+let dmLoading=null;
+function dmotHtml(){const d=DM&&DM.date===istDay()?DM:null;const p=d&&d.photo;const q=d?d.quote:{text:'A little progress every day adds up to big results.',author:''};
+ const img=p?`<picture><source media="(max-width:640px)" srcset="${esc(p.srcSmall)}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" decoding="async"></picture>`:'';
+ return`<div class="dm-bg" style="background:${p?esc(p.color):'linear-gradient(120deg,#3a2f7a,#7b4fa8 55%,#f29a6b)'}">${img}</div><div class="dm-shade"></div><div class="dm-in"><span class="dm-tag">${ic('bolt')}Daily Motivation · ${new Date(istDay()+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><blockquote>“${esc(q.text)}”${q.author?`<cite>— ${esc(q.author)}</cite>`:''}</blockquote></div>${p?`<div class="dm-cr">Photo by <a href="${esc(p.byUrl)}" target="_blank" rel="noopener">${esc(p.by)}</a> on <a href="${esc(p.unsplashUrl)}" target="_blank" rel="noopener">Unsplash</a></div>`:''}`}
+function loadDM(){if(DM&&DM.date===istDay()&&DM.photo)return;if(dmLoading)return;dmLoading=fetch('/api/motivation').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.date){DM=d;if(d.photo)LS.set('gf_dmot',JSON.stringify(d));const el=$('#dmot');if(el)el.innerHTML=dmotHtml()}}).catch(()=>{}).finally(()=>{dmLoading=null})}
 function secTabs(base,cur){return`<div class="pyf sectabs">${[['cs','CS & IT'],['em','Engineering Mathematics'],['ga','General Aptitude']].map(([id,n])=>`<a class="${id===cur?'on':''}" href="#${base}/${id}" aria-current="${id===cur}">${n}</a>`).join('')}</div>`}
 function motivImg(){const i=Math.floor(Date.now()/(12*3600e3))%HEROES.length;const [f,t]=HEROES[i];return`<img src="hero/${f}.webp" alt="${t}" decoding="async">`}
 function heroHtml(){const i=Math.floor(Date.now()/(12*3600e3))%HEROES.length;const [f,t]=HEROES[i];return`<figure class="hero"><img src="hero/${f}.webp" alt="${t}" width="1600" height="533" decoding="async"></figure>`}
