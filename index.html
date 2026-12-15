@@ -487,7 +487,7 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 <div class="mainw">
 <header class="top2"><button class="burger" data-act="navOpen" aria-label="Show or hide menu" title="Show/hide menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gsearch" type="search" placeholder="Search topics, concepts, formulas, or PYQs…" aria-label="Search" autocomplete="off"><div class="pop" id="gpop" role="listbox"></div></div>
-<div class="tright"><button class="ibtn" id="thb" data-act="thToggle" aria-label="Switch light or dark theme" title="Switch theme">☾</button>
+<div class="tright"><button class="ibtn" data-act="calc" aria-label="Scientific calculator" title="GATE scientific calculator"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v.01M15.5 16.5v2.5M8.5 19.5h3.5"/></svg></button><button class="ibtn" id="thb" data-act="thToggle" aria-label="Switch light or dark theme" title="Switch theme">☾</button>
 <button class="ibtn" id="bell" data-act="bell" aria-label="Reminders"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></button>
 <button class="prof" data-act="prof" aria-label="Profile menu"><span class="av" id="pAv">S</span><span class="nm" id="pNm">Student</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="menu" id="bellMenu"></div><div class="menu" id="profMenu"></div></div></header>
@@ -1186,7 +1186,7 @@ function dmotHtml(){const d=DM&&DM.date===istDay()?DM:null;const p=d&&d.photo;if
  return`<div class="dm-bg" style="background:${p?esc(p.color):'linear-gradient(120deg,#3a2f7a,#7b4fa8 55%,#f29a6b)'}">${img}</div><div class="dm-shade"></div><div class="dm-in"><span class="dm-tag">${ic('bolt')}Daily Motivation · ${new Date(istDay()+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><blockquote>“${esc(q.text)}”${q.author?`<cite>— ${esc(q.author)}</cite>`:''}</blockquote></div>${p?`<div class="dm-cr">Photo by <a href="${esc(p.byUrl)}" target="_blank" rel="noopener">${esc(p.by)}</a> on <a href="${esc(p.unsplashUrl)}" target="_blank" rel="noopener">Unsplash</a></div>`:''}`}
 function loadDM(){if(DM&&DM.date===istDay()&&DM.photo)return;if(dmLoading)return;dmLoading=fetch('/api/motivation').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.date){DM=d;if(d.photo)LS.set('gf_dmot',JSON.stringify(d));const el=$('#dmot');if(el)el.innerHTML=dmotHtml()}}).catch(()=>{}).finally(()=>{dmLoading=null})}
 /* ---------- Study Notepad (lazy-loaded from /notes) ---------- */
-window.toast=toast;window.setTheme=setTheme;
+window.toast=toast;window.setTheme=setTheme;function gcalc(){if(window.GCalc)return GCalc.toggle();const s=document.createElement('script');s.src='/calc/gcalc.js?v=1';s.onload=()=>GCalc.open();s.onerror=()=>toast('Could not load the calculator. Check your connection.');document.head.appendChild(s)}
 let npP=null;function loadNotes(){if(npP)return npP;npP=new Promise((ok,bad)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/notes/notes.css?v=3';document.head.appendChild(l);const sc=document.createElement('script');sc.src='/notes/notes.js?v=3';sc.onload=ok;sc.onerror=()=>{npP=null;bad(new Error('notes'))};document.head.appendChild(sc)});return npP}
 V.notes=()=>`<div id="npRoot"><div class="np-empty" style="padding:40px;text-align:center;color:var(--mute)">Loading notepad…</div></div>`;
 V.notes.after=()=>loadNotes().then(()=>{const r=$('#npRoot');r&&NP.mount(r)}).catch(()=>{const r=$('#npRoot');if(r)r.innerHTML='<p class="bad">Could not load the notepad. Check your connection and reload.</p>'});
@@ -1237,7 +1237,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('.menu,.prof,#b
  case 'eClear':delete M.resp[M.ids[M.i]];drawQ();break;
  case 'ePrev':grab();go(M.i-1);break;
  case 'eSubmit':grab();if(el.dataset.sure){submitMock(false)}else{el.dataset.sure=1;el.textContent=`Confirm submit (${M.ids.length-Object.keys(M.resp).length} unanswered)`}break;
- case 'calc':$('#calc').classList.toggle('open');$('#cIn').focus();break;
+ case 'calc':gcalc();break;
  case 'cMode':cDeg=!cDeg;el.textContent=cDeg?'Deg':'Rad';break;
  case 'ck':cKey(el.dataset.v);break;
  case 'revDone':break;
