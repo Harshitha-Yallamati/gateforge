@@ -302,7 +302,7 @@ function paintSide() {
   const vis = visible(); const cnt = v => vis.filter(n => inView(n, v)).length;
   const link = ([v, l, i]) => `<a class="${st.view === v ? 'on' : ''}" data-np="view" data-v="${esc(v)}">${ic(i)}<span>${esc(l)}</span><em>${cnt(v) || ''}</em></a>`;
   const tags = [...new Set(vis.filter(n => !n.deleted_at).flatMap(n => n.tags || []))].sort();
-  s.innerHTML = `<div class="np-brand"><i>✎</i>Study Notepad</div><button class="np-new" data-np="new">${ic('plus')} New note</button>
+  s.innerHTML = `<div class="np-brand"><i>✎</i><span>Study Notepad</span><button class="np-ib np-sidetog2" data-np="sidetog" aria-label="Hide notebook menu" title="Hide menu">${ic('menu')}</button></div><button class="np-new" data-np="new">${ic('plus')} New note</button>
   <nav class="np-snav">${VIEWS.map(link).join('')}<h6>GATE</h6>${GATE_VIEWS.map(link).join('')}
   <h6>Subjects</h6>${cats().map(c => `<a class="${st.view === 'cat:' + c ? 'on' : ''}" data-np="view" data-v="cat:${esc(c)}"><i class="dot" style="background:${CAT_COL[c] || '#a5b4fc'}"></i><span>${esc(c)}</span><em>${cnt('cat:' + c) || ''}</em></a>`).join('')}<a class="addc" data-np="addcat">${ic('plus')}<span>Add category</span></a>
   ${tags.length ? `<h6>Tags</h6>${tags.slice(0, 40).map(t => `<a class="${st.view === 'tag:' + t ? 'on' : ''}" data-np="view" data-v="tag:${esc(t)}">${ic('tag')}<span>${esc(t)}</span><em>${cnt('tag:' + t) || ''}</em></a>`).join('')}` : ''}

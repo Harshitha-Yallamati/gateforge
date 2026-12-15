@@ -130,12 +130,13 @@
 @media(max-width:1500px){.np{grid-template-columns:220px 280px minmax(0,1fr)}.np-title{font-size:21px}}
 @media(max-width:1180px){.np{grid-template-columns:200px 250px minmax(0,1fr)}.np-body{padding:18px 20px 100px}}
 /* collapsible notebook menu (desktop) */
-.np-sidetog{width:32px;height:32px;flex:none;margin-left:-4px}
+.np-sidetog{width:32px;height:32px;flex:none;margin-left:-4px;display:none!important}.np.sidecol .np-sidetog{display:inline-grid!important}
+.np-brand span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np-sidetog2{width:30px;height:30px;flex:none;margin-left:auto;padding:0!important;background:transparent!important;border:0!important;color:#fff!important}.np-sidetog2:hover{background:rgba(255,255,255,.1)!important}
 .np.sidecol .np-side{display:none}
 .np.sidecol{grid-template-columns:320px minmax(0,1fr)}
 @media(max-width:1500px){.np.sidecol{grid-template-columns:280px minmax(0,1fr)}}
 @media(max-width:1180px){.np.sidecol{grid-template-columns:250px minmax(0,1fr)}}
-@media(max-width:960px){.np-sidetog{display:none!important}.np.sidecol .np-side{display:flex}.np.sidecol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.np-sidetog,.np-sidetog2{display:none!important}.np.sidecol .np-side{display:flex}.np.sidecol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:960px){
  .np{grid-template-columns:minmax(0,1fr);height:calc(100vh - 100px)}
  .np-side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:950;transform:translateX(-105%);transition:transform .2s}
@@ -152,3 +153,6 @@
 .np-shared .np-body{padding:24px 30px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
 
 .np .np-title:focus,.np .np-title:focus-visible{outline:0!important;box-shadow:none!important;border:0!important}
+
+@media(max-width:1500px) and (min-width:961px){.np{grid-template-columns:236px 280px minmax(0,1fr)}.np-brand{font-size:16px;gap:8px;padding-left:12px;padding-right:8px}.np-brand i{width:28px;height:28px}}
+@media(max-width:1180px) and (min-width:961px){.np{grid-template-columns:220px 250px minmax(0,1fr)}.np-brand{font-size:15px}}
