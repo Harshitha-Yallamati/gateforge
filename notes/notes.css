@@ -129,6 +129,13 @@
 /* tablets */
 @media(max-width:1500px){.np{grid-template-columns:220px 280px minmax(0,1fr)}.np-title{font-size:21px}}
 @media(max-width:1180px){.np{grid-template-columns:200px 250px minmax(0,1fr)}.np-body{padding:18px 20px 100px}}
+/* collapsible notebook menu (desktop) */
+.np-sidetog{width:32px;height:32px;flex:none;margin-left:-4px}
+.np.sidecol .np-side{display:none}
+.np.sidecol{grid-template-columns:320px minmax(0,1fr)}
+@media(max-width:1500px){.np.sidecol{grid-template-columns:280px minmax(0,1fr)}}
+@media(max-width:1180px){.np.sidecol{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:960px){.np-sidetog{display:none!important}.np.sidecol .np-side{display:flex}.np.sidecol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:960px){
  .np{grid-template-columns:minmax(0,1fr);height:calc(100vh - 100px)}
  .np-side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:950;transform:translateX(-105%);transition:transform .2s}

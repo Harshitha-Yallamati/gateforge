@@ -285,7 +285,7 @@ const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 /* ---------------- painting ---------------- */
 function mount(root) {
   st.root = root;
-  root.innerHTML = `<div class="np" data-pane="${st.pane}"><aside class="np-side"></aside><section class="np-list"></section><section class="np-ed"></section></div>`;
+  root.innerHTML = `<div class="np${localStorage.np_sidecol === '1' ? ' sidecol' : ''}" data-pane="${st.pane}"><aside class="np-side"></aside><section class="np-list"></section><section class="np-ed"></section></div>`;
   applyFont(); paint(); bindGlobal();
   const css = document.querySelector('link[data-np-hl]'); if (css) css.disabled = false;
 }
@@ -316,7 +316,7 @@ function paintList() {
   const searchFocused = document.activeElement && document.activeElement.id === 'npQ';
   const up = st.view === 'reminders' ? upcomingHtml() : '';
   const html = `<div class="np-mbar np-print-hide"><button class="np-ib" data-np="navopen" aria-label="Menu">${ic('menu')}</button><b>${esc(VTITLE(st.view))}</b><button class="np-ib" data-np="new" aria-label="New note">${ic('plus')}</button></div>
-  <div class="np-lhead"><h3>${esc(VTITLE(st.view))} <small>${arr.length} note${arr.length === 1 ? '' : 's'}</small></h3>
+  <div class="np-lhead"><h3><button class="np-ib np-sidetog" data-np="sidetog" aria-label="Show or hide notebook menu" title="Show/hide menu">${ic('menu')}</button>${esc(VTITLE(st.view))} <small>${arr.length} note${arr.length === 1 ? '' : 's'}</small></h3>
   <div class="np-search">${ic('search')}<input id="npQ" type="search" placeholder="Search title, content, tags, GATE 2023…" value="${esc(st.q)}" aria-label="Search notes"></div>
   <div class="np-lbar"><select id="npSort" aria-label="Sort notes"><option value="updated"${st.sort === 'updated' ? ' selected' : ''}>Last modified</option><option value="created"${st.sort === 'created' ? ' selected' : ''}>Date created</option><option value="title"${st.sort === 'title' ? ' selected' : ''}>Title A–Z</option></select>
   <button class="np-ib" data-np="import" title="Import .txt or .md">${ic('up')}</button>${st.view === 'trash' && arr.length ? `<button class="np-ib" data-np="emptytrash" title="Empty trash">${ic('trash')}</button>` : ''}</div></div>${up}
@@ -654,6 +654,7 @@ function bindGlobal() {
       case 'view': NP.flush(); st.view = t.dataset.v; st.limit = 40; st.pane = 'list'; setPane(); paintSide(); paintList(); return;
       case 'open': if (st.sel !== t.dataset.id) { NP.flush(); st.sel = t.dataset.id; paintEditor(); $$('.np-item', st.root).forEach(x => x.classList.toggle('on', x.dataset.id === st.sel)); } st.pane = 'ed'; setPane(); return;
       case 'back': NP.flush(); st.pane = 'list'; setPane(); paintList(); return;
+      case 'sidetog': { const r = $('.np', st.root); const on = r.classList.toggle('sidecol'); try { localStorage.np_sidecol = on ? '1' : '0'; } catch (e) {} return; }
       case 'navopen': $('.np', st.root).classList.add('navopen'); return;
       case 'flag': { NP.flush(); n[t.dataset.f] = !n[t.dataset.f]; await put(n); t.classList.toggle('on', n[t.dataset.f]); paintSide(); paintList(); toast({ pinned: n.pinned ? 'Pinned' : 'Unpinned', important: n.important ? 'Marked as Important' : 'Removed from Important', last_minute: n.last_minute ? 'Added to Last-minute revision' : 'Removed from Last-minute revision' }[t.dataset.f]); return; }
       case 'more': return moreMenu(t);
