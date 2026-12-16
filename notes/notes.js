@@ -185,7 +185,8 @@ function client() {
     let cfg = null; try { cfg = JSON.parse(localStorage.getItem('np_cfg') || 'null'); } catch (e) {}
     if (!cfg) { const r = await fetch('/api/public-config'); if (!r.ok) throw new Error('config'); cfg = await r.json(); localStorage.setItem('np_cfg', JSON.stringify(cfg)); }
     await loadScript('/vendor/supabase.js');
-    sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'gf-notes-auth' } });
+    sb = window.GFAuth ? await window.GFAuth.client() : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'gf-notes-auth' } });
+    if (window.GFAcctBoot) window.GFAcctBoot(true);
     sb.auth.onAuthStateChange((ev, session) => {
       if (ev === 'PASSWORD_RECOVERY') setTimeout(newPasswordDialog, 50);
       const u = session ? session.user : null; if ((u && u.id) !== (st.user && st.user.id)) { onUser(u); }
@@ -603,10 +604,10 @@ async function shareDialog() {
 }
 function authDialog(msg) {
   client().catch(() => toast('Could not reach the sync server. Check your connection.'));
-  dialog('Sign in to sync your notes', `${msg ? `<p class="note">${esc(msg)}</p>` : '<p class="note">Your notes stay private to your account and sync across your phone, laptop and tablet.</p>'}<label>Email</label><input name="e" type="email" autocomplete="email" required maxlength="200"><label>Password</label><input name="p" type="password" autocomplete="current-password" minlength="8" maxlength="72" required><p class="note">New here? Enter an email and a password (8+ characters) and choose <b>Create account</b>.</p>`, async f => {
+  dialog('Sign in to GATEForge', `${msg ? `<p class="note">${esc(msg)}</p>` : '<p class="note">Your progress, test results and notes stay private to your account and sync across your phone, laptop and tablet.</p>'}<label>Email</label><input name="e" type="email" autocomplete="email" required maxlength="200"><label>Password</label><input name="p" type="password" autocomplete="current-password" minlength="8" maxlength="72" required><p class="note">New here? Enter an email and a password (8+ characters) and choose <b>Create account</b>.</p>`, async f => {
     const e = f.e.value.trim(), p = f.p.value; valid(e, p); await client();
     const { error } = await sb.auth.signInWithPassword({ email: e, password: p }); if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Wrong email or password' : error.message);
-    toast('Signed in. Syncing your notes…');
+    toast('Signed in. Syncing your account…');
   }, { ok: 'Sign in', extra: '<button type="button" data-up>Create account</button><button type="button" data-fp>Forgot password</button>', init: (f, w) => {
     const err = m => { const x = $('.err', w); x.textContent = m; x.hidden = false; };
     $('[data-up]', w).onclick = async () => { try { const e = f.e.value.trim(), p = f.p.value; valid(e, p); await client(); const { data, error } = await sb.auth.signUp({ email: e, password: p, options: { emailRedirectTo: location.origin + '/' } }); if (error) throw error; if (data.session) { toast('Account created'); w.remove(); } else { $('form', w).innerHTML = `<h3>Check your email</h3><p>We sent a confirmation link to <b>${esc(e)}</b>. Open it on this device, then come back here.</p><div class="acts"><button type="button" onclick="this.closest('.np-dlg').remove()">OK</button></div>`; } } catch (x) { err(x.message || String(x)); } };
@@ -685,7 +686,7 @@ function bindGlobal() {
       case 'addcat': return addCatDialog();
       case 'settings': return settingsDialog();
       case 'signin': return authDialog();
-      case 'signout': { NP.flush(); await syncNow(); const left = visible().filter(x => x._dirty).length; const go = async () => { await sb.auth.signOut(); toast('Signed out'); }; if (left) return dialog('Sign out?', `<p>${left} note${left > 1 ? 's have' : ' has'} not synced yet (you seem to be offline). Signing out now removes ${left > 1 ? 'them' : 'it'} from this device.</p>`, go, { ok: 'Sign out anyway' }); return go(); }
+      case 'signout': { NP.flush(); await syncNow(); const left = visible().filter(x => x._dirty).length; const go = async () => { if (window.GFAcctFlush) await window.GFAcctFlush(); await sb.auth.signOut(); toast('Signed out'); }; if (left) return dialog('Sign out?', `<p>${left} note${left > 1 ? 's have' : ' has'} not synced yet (you seem to be offline). Signing out now removes ${left > 1 ? 'them' : 'it'} from this device.</p>`, go, { ok: 'Sign out anyway' }); return go(); }
       case 'syncnow': return syncNow(true);
     }
   });
@@ -757,6 +758,7 @@ NP.open = function (id) { if (st.notes.has(id)) { st.sel = id; st.view = 'all'; 
 NP.unmount = function () { NP.flush(); st.root = null; closeMenu(); };
 NP.bg = async function () { try { await loadLocal(); startReminders(); if (localStorage.getItem('gf-notes-auth')) client().catch(() => {}); } catch (e) {} };
 NP.auth = async function () { await loadLocal(); await client(); };
+NP.signin = async function () { await loadLocal(); authDialog(); };
 NP.mountShared = async function (root, token) {
   root.innerHTML = '<div class="np-empty">Loading shared note…</div>';
   try {
