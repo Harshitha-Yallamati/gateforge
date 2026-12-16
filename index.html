@@ -608,6 +608,31 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 [data-theme=dark] .cs3-t td.cs3-ic{color:#b4a2ff}
 @media(max-width:1100px){.cs3-st b{font-size:16px}.cs3-st svg{width:20px;height:20px}.cs3-dw{flex-direction:column}}
 @media(max-width:700px){.cs3-row{flex-wrap:wrap;justify-content:center}.cs3-row.r1{padding:0}.cs3-st{flex:0 0 28%}.cs3-ar,.cs3-ln{display:none}.cs3-row.r1{margin-top:8px}.cs3-t td{font-size:13.5px;padding:8px 4px}.cs3-ic{display:none}.cs3-t th:nth-child(2){display:none}.cs3-h{flex-wrap:wrap}.cs3-pie{width:200px;height:200px}}
+/* cs4 tweaks */
+.cs4-ban{position:relative;display:flex;align-items:center;gap:24px;min-height:160px;padding:18px 26px;margin-bottom:18px;border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(18,20,60,.72) 0%,rgba(18,20,60,.35) 38%,rgba(18,20,60,0) 62%),url(/hero/subjects/cs-banner.webp) right 35%/cover no-repeat #2b3270;box-shadow:0 10px 30px rgba(30,30,90,.18)}
+.cs4-t{padding-left:16px;border-left:4px solid #8b6cf0}
+.cs4-t h1{margin:0;font:800 clamp(22px,2.3vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cs4-t p{margin:6px 0 0;font:600 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e6e2ff}
+.cs4-q{position:relative;margin-left:4%;font:700 clamp(19px,1.9vw,27px)/1.2 Caveat,cursive;color:#fff4e6;text-shadow:0 2px 10px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.cs4-q span{position:absolute;left:-26px;top:-8px;font:800 44px/1 Georgia,serif;color:#b9a2ff}
+.cs4-q i{display:block;width:70%;height:3px;margin-top:6px;border-radius:3px;background:#b9a2ff;transform:rotate(-2deg)}
+.cs4-tot{margin-left:auto;align-self:flex-start;padding:10px 20px;border-radius:14px;text-align:center;background:rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.cs4-tot b{display:block;font:800 28px/1.05 "Plus Jakarta Sans",sans-serif;color:#5b46e0}.cs4-tot small{font:600 12.5px Inter,sans-serif;color:#2a2550}
+.cs2-g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}@media(max-width:900px){.cs2-g{grid-template-columns:minmax(0,1fr)!important}}
+.cs3-h{background:none!important;color:var(--ink)!important;border-bottom:1px solid var(--line);padding:14px 20px!important}
+.cs3-h svg{color:#6d4df0;width:22px!important;height:22px!important}
+.cs3-h h2{font-size:18px!important}.cs3-h small{color:var(--mute)!important;font-weight:500!important}
+.cs3-t{padding:4px 12px 10px!important;border-spacing:0 3px!important}
+.cs3-t th{padding:8px 8px 4px!important;font:600 11.5px Inter,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)!important;white-space:nowrap}
+.cs3-t td{padding:7px 8px!important;font-size:14px!important;line-height:1.3}
+.cs3-n{width:28px!important;height:28px!important;font-size:12.5px!important;background:#ece8ff!important;color:#4b3bb8!important}
+.cs3-t td.cs3-ic svg{width:20px;height:20px}
+.cs3-mk{font-size:15.5px!important}
+.cs3-pr{padding:3px 10px!important;font-size:12px!important}
+[data-theme=dark] .cs3-n{background:rgba(139,108,240,.2)!important;color:#cbbcff!important}
+[data-theme=dark] .cs4-tot{background:rgba(20,18,45,.85)}[data-theme=dark] .cs4-tot b{color:#b9a8ff}[data-theme=dark] .cs4-tot small{color:#e6e2ff}
+@media(max-width:900px){.cs4-q{display:none}}
+@media(max-width:600px){.cs4-ban{flex-direction:column;align-items:flex-start;min-height:0;background-position:72% 62%,72% 62%}.cs4-tot{margin-left:0;align-self:flex-start;display:flex;align-items:baseline;gap:8px;padding:6px 14px}.cs4-tot b{font-size:22px}}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1116,15 +1141,13 @@ V.csov=()=>{const CS=SYL.find(x=>x.id==='cs');const ix=re=>CS?CS.s.findIndex(y=>
  const FL=[['C','(Prog & DS)','c',/^C Prog/i,'#e6e0ff'],['Algo','','algo',/^Algorithm/i,'#ffdbe6'],['DL','','dl',/Digital/i,'#e9e2ff'],['COA','','coa',/Organi/i,'#ffe4c7'],['OS','','os',/Operating/i,'#e4e0ff'],['DBMS','','db',/Database/i,'#d6f5e6'],['CN','','cn',/Network/i,'#dbeeff'],['TOC','','toc',/Theory/i,'#ffdbe6'],['CD','','cd',/Compiler/i,'#e4e0ff']];
  const vh=27.7,h=30.8,m=11.9,S=vh+h+m,a1=vh/S*360,a2=a1+h/S*360;
  return`<div class="cs2">
- <header class="cs2-hero"><span class="cs2-hb">${sv('c')}</span><div class="cs2-hx"><h1>GATE CS 2027 – <em>CS &amp; IT (Core)</em></h1><p>Subjects · Marks · Study order</p></div><span class="cs2-tot">${sv('tgt')}Total: 72 Marks</span></header>
+ <header class="cs4-ban"><div class="cs4-t"><h1>GATE CS 2027 – CS &amp; IT (Core)</h1><p>Subjects • Marks • Study order</p></div><div class="cs4-q"><span>“</span>Consistency Today,<br>IIT / PSU Tomorrow.<i></i></div><div class="cs4-tot"><b>72</b><small>Total Marks</small></div></header>
  <div class="cs2-g">
   <section class="cs3-c"><header class="cs3-h">${sv('layers')}<h2>Subject-wise Weightage</h2><small>(Historical Avg.)</small></header>
-   <table class="cs3-t"><thead><tr><th>#</th><th></th><th>Subject</th><th class="c">Avg.<br>Marks</th><th class="c">Priority</th></tr></thead><tbody>
+   <table class="cs3-t"><thead><tr><th>#</th><th></th><th>Subject</th><th class="c">Avg. Marks</th><th class="c">Priority</th></tr></thead><tbody>
    ${R.map(([n,ab,k,mk,p,re],i)=>`<tr onclick="location.href='${go(re)}'"><td><span class="cs3-n">${i+1}</span></td><td class="cs3-ic">${sv(k)}</td><td><a href="${go(re)}">${esc(n)}${ab==='Algo'?'':' ('+ab+')'}</a></td><td class="c cs3-mk">${mk}</td><td class="c"><span class="cs3-pr p-${p}">${T[p]}</span></td></tr>`).join('')}
    </tbody></table></section>
   <div class="cs2-rc">
-   <section class="cs3-c"><header class="cs3-h">${sv('tgt')}<h2>Recommended Study Order</h2><span class="cs3-tag">(Dependency-based)</span></header>
-    <div class="cs3-flow">${[FL.slice(0,5),FL.slice(5)].map((row,ri)=>`<div class="cs3-row r${ri}">${row.map(([t,sub,k,re,col],j)=>`${j?'<span class="cs3-ar">→</span>':''}<a class="cs3-st" style="--c:${col}" href="${go(re)}">${sv(k)}<b>${t}</b>${sub?`<small>${sub}</small>`:''}</a>`).join('')}</div>${ri?'':'<span class="cs3-ln"></span>'}`).join('')}</div></section>
    <section class="cs3-c cs3-d"><header class="cs3-h2">${sv('bars')}<h2>Marks Distribution (72)</h2></header>
     <div class="cs3-dw"><div class="cs3-pie" style="background:conic-gradient(var(--vh) 0 ${a1}deg,var(--h) ${a1}deg ${a2}deg,var(--m) ${a2}deg 360deg)">${[[vh,0,a1],[h,a1,a2],[m,a2,360]].map(([v,x,y])=>{const t=(x+y)/2*Math.PI/180;return`<em style="left:${50+36*Math.sin(t)}%;top:${50-36*Math.cos(t)}%">${Math.round(v/72*100)}%</em>`}).join('')}<i><b>72</b><small>Marks</small></i></div>
      <ul class="cs3-lg">${[['vh',vh,'C, COA, OS'],['h',h,'CN, TOC, Algorithms, DBMS'],['m',m,'CD, DL']].map(([p,v,sb])=>`<li><span class="cs3-sw" style="background:var(--${p})"></span><div><b>${T[p]}</b><small>≈ ${v} marks · ${sb}</small></div></li>`).join('')}</ul></div></section>
