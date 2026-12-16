@@ -1185,7 +1185,7 @@ V.subjects=()=>{const hl=V.subjects.hl||'';const ex=V.subjects.ex||(V.subjects.e
   <ul class="sbk-tl">${list.map(x=>{const i=S0.s.indexOf(x);const d=sylPct(id,i)===100;return`<li><a href="#syl/${id}/${i}" class="${d?'dn':''}"><span class="cb">${d?SI.ok:''}</span>${esc(x.n.replace(/ \(.*\)/,''))}<em>${sylPct(id,i)}%</em></a></li>`}).join('')}${!all&&S0.s.length>4?`<li class="more">… and ${S0.s.length-4} more</li>`:''}</ul>
   <a class="sbk-go" href="${id==='cs'?'#subjects/cs':'#syl/'+id}">Explore Syllabus ${SI.arr}</a></article>`};
  const tile=(act,href,icn,t,s)=>`<${href?'a href="'+href+'"':'button type="button" data-act="'+act+'"'} class="sbt"><span class="sbt-i">${icn}</span><span><b>${t}</b><small>${s}</small></span></${href?'a':'button'}>`;
- return`<div class="sbl2"><header class="sbl2-h"><div class="sbl2-ht"><span class="sbl2-ic">${ic('layers')}</span><div><h1>Subjects</h1><p>Explore the complete GATE CS 2027 syllabus, chapter-wise concepts, formulas and PYQs.</p></div></div><img class="sbl2-bg" src="/hero/subjects/banner2.webp" alt=""></header>
+ return`<div class="sbl2"><header class="sbl2-h"><div class="sbl2-ht"><span class="sbl2-ic">${ic('layers')}</span><div><h1>Subjects</h1><p>Explore the complete GATE CS 2027 syllabus, chapter-wise concepts, formulas and PYQs.</p></div></div><img class="sbl2-bg" src="/hero/subjects/banner3.webp" alt=""></header>
  <div class="sbl2-g">${order.map(card).join('')}</div></div>`};
 V.subjects.s='cs';V.subjects.q='';
 V.subjects.after=()=>{const h=V.subjects.hl;if(h){const el=document.getElementById('sbk-'+h);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60)}};
