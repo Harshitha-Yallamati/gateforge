@@ -709,6 +709,12 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 @media(max-width:1100px){.k2-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.k2-two{grid-template-columns:minmax(0,1fr);padding:14px}.k2-l{max-height:260px;overflow:auto}}
 @media(max-width:600px){.k2-g{grid-template-columns:minmax(0,1fr)}.k2-st{grid-template-columns:minmax(0,1fr)}.k2-tabs small{display:none}}
+/* subjects banner v2 */
+.sbl2-h{background:#f6efe4!important;min-height:150px}
+.sbl2-h img.sbl2-bg{left:0;right:0;width:100%!important;height:100%;opacity:1!important;object-position:center 55%;-webkit-mask-image:none!important;mask-image:none!important}
+.sbl2-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.88) 0,rgba(255,255,255,.6) 35%,rgba(255,255,255,0) 62%);pointer-events:none}
+.sbl2-h .sbl2-ht{z-index:2}@media(max-width:700px){.sbl2-h::after{background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,.7))}}
+.sbl2-h h1{color:#1e1748!important}.sbl2-h p{color:#3d3760!important}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1179,9 +1185,8 @@ V.subjects=()=>{const hl=V.subjects.hl||'';const ex=V.subjects.ex||(V.subjects.e
   <ul class="sbk-tl">${list.map(x=>{const i=S0.s.indexOf(x);const d=sylPct(id,i)===100;return`<li><a href="#syl/${id}/${i}" class="${d?'dn':''}"><span class="cb">${d?SI.ok:''}</span>${esc(x.n.replace(/ \(.*\)/,''))}<em>${sylPct(id,i)}%</em></a></li>`}).join('')}${!all&&S0.s.length>4?`<li class="more">… and ${S0.s.length-4} more</li>`:''}</ul>
   <a class="sbk-go" href="${id==='cs'?'#subjects/cs':'#syl/'+id}">Explore Syllabus ${SI.arr}</a></article>`};
  const tile=(act,href,icn,t,s)=>`<${href?'a href="'+href+'"':'button type="button" data-act="'+act+'"'} class="sbt"><span class="sbt-i">${icn}</span><span><b>${t}</b><small>${s}</small></span></${href?'a':'button'}>`;
- return`<div class="sbl2"><header class="sbl2-h"><div class="sbl2-ht"><span class="sbl2-ic">${ic('layers')}</span><div><h1>Subjects</h1><p>Explore the complete GATE CS 2027 syllabus, chapter-wise concepts, formulas and PYQs.</p></div></div><img src="/hero/subjects/banner.webp" alt=""></header>
- <div class="sbl2-g">${order.map(card).join('')}</div>
- <div class="sbl2-t">${tile('','#syl/cs',ic('book'),'Overall Syllabus','Complete GATE CS 2027 syllabus')}${tile('sbW','','<svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V7M15 20v-5M20 20V4"/></svg>','Subject-wise Weightage','Marks & question distribution')}${tile('sbP','','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>','Exam Pattern','Type, marking & duration')}${tile('','#topicpyq',ic('file'),'Important Topics','High-yield & frequently asked')}</div></div>`};
+ return`<div class="sbl2"><header class="sbl2-h"><div class="sbl2-ht"><span class="sbl2-ic">${ic('layers')}</span><div><h1>Subjects</h1><p>Explore the complete GATE CS 2027 syllabus, chapter-wise concepts, formulas and PYQs.</p></div></div><img class="sbl2-bg" src="/hero/subjects/banner2.webp" alt=""></header>
+ <div class="sbl2-g">${order.map(card).join('')}</div></div>`};
 V.subjects.s='cs';V.subjects.q='';
 V.subjects.after=()=>{const h=V.subjects.hl;if(h){const el=document.getElementById('sbk-'+h);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60)}};
 function sbModal(title,body){let w=$('#sbMod');if(!w){w=document.createElement('div');w.id='sbMod';w.className='sbmod';document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-x]'))w.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')w.classList.remove('open')})}w.innerHTML=`<div class="sbmod-b" role="dialog" aria-label="${esc(title)}"><div class="sbmod-h"><h2>${esc(title)}</h2><button type="button" data-x aria-label="Close">✕</button></div>${body}</div>`;w.classList.add('open')}
