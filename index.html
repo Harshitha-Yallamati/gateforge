@@ -568,6 +568,8 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .cso-btn svg,.cso-btn2 svg{width:18px;height:18px}
 @media(max-width:1280px){.cso-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cso{padding:14px}.cso-2{grid-template-columns:minmax(0,1fr)}.cso-row{flex-wrap:wrap}.cso-row .cso-st{flex:1 1 28%}.cso-ar,.cso-turn{display:none}.cso-row.r2{padding:0;margin-top:8px}.cso-tr{grid-template-columns:28px 30px minmax(0,1fr) 44px 80px;gap:6px}.cso-tot{width:100%;justify-content:center}}
+.top2{padding-top:8px!important;padding-bottom:8px!important}.srch input{height:42px!important;font-size:15px}.srch>svg{top:11px!important;width:19px;height:19px}.top2 .ibtn{width:40px!important;height:40px!important}.top2 .ibtn svg{width:18px;height:18px}.prof .av{width:38px!important;height:38px!important;font-size:16px}.prof{font-size:15px}
+.cxl{top:62px!important;height:calc(100vh - 62px)!important}.cx{min-height:calc(100vh - 62px)}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1413,7 +1415,7 @@ function dmotHtml(){const d=DM&&DM.date===istDay()?DM:null;const p=d&&d.photo;if
 function loadDM(){if(DM&&DM.date===istDay()&&DM.photo)return;if(dmLoading)return;dmLoading=fetch('/api/motivation').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.date){DM=d;if(d.photo)LS.set('gf_dmot',JSON.stringify(d));const el=$('#dmot');if(el)el.innerHTML=dmotHtml()}}).catch(()=>{}).finally(()=>{dmLoading=null})}
 /* ---------- Study Notepad (lazy-loaded from /notes) ---------- */
 window.toast=toast;window.setTheme=setTheme;function gcalc(){if(window.GCalc)return GCalc.toggle();const s=document.createElement('script');s.src='/calc/gcalc.js?v=1';s.onload=()=>GCalc.open();s.onerror=()=>toast('Could not load the calculator. Check your connection.');document.head.appendChild(s)}
-let npP=null;function loadNotes(){if(npP)return npP;npP=new Promise((ok,bad)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/notes/notes.css?v=5';document.head.appendChild(l);const sc=document.createElement('script');sc.src='/notes/notes.js?v=5';sc.onload=ok;sc.onerror=()=>{npP=null;bad(new Error('notes'))};document.head.appendChild(sc)});return npP}
+let npP=null;function loadNotes(){if(npP)return npP;npP=new Promise((ok,bad)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/notes/notes.css?v=6';document.head.appendChild(l);const sc=document.createElement('script');sc.src='/notes/notes.js?v=5';sc.onload=ok;sc.onerror=()=>{npP=null;bad(new Error('notes'))};document.head.appendChild(sc)});return npP}
 V.notes=()=>`<div id="npRoot"><div class="np-empty" style="padding:40px;text-align:center;color:var(--mute)">Loading notepad…</div></div>`;
 V.notes.after=()=>loadNotes().then(()=>{const r=$('#npRoot');r&&NP.mount(r)}).catch(()=>{const r=$('#npRoot');if(r)r.innerHTML='<p class="bad">Could not load the notepad. Check your connection and reload.</p>'});
 V.share=()=>`<div id="npShare"></div>`;

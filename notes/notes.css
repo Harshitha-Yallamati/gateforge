@@ -1,6 +1,6 @@
 /* GATEForge Study Notepad */
 .np{--np-nav:#1b1d3a;--np-nav2:#24274d;--np-navtx:#c9cbe8;--np-acc:#6c5ce7;--np-acc2:#8b7cf6;--np-bg:light-dark(#fff,#16172b);--np-bd:light-dark(#e8e6f3,#2c2e4d);--np-mute:light-dark(#6b6f86,#9a9cc0);--np-soft:light-dark(#f6f5fc,#1e2038);
-  display:grid;grid-template-columns:248px 320px minmax(0,1fr);height:calc(100vh - 118px);min-height:560px;border:1px solid var(--np-bd);border-radius:20px;overflow:hidden;background:var(--np-bg);color:var(--ink);box-shadow:0 4px 24px rgba(60,40,160,.06)}
+  display:grid;grid-template-columns:248px 320px minmax(0,1fr);height:calc(100vh - 100px);min-height:560px;border:1px solid var(--np-bd);border-radius:20px;overflow:hidden;background:var(--np-bg);color:var(--ink);box-shadow:0 4px 24px rgba(60,40,160,.06)}
 .np *{box-sizing:border-box}
 .np svg,.np-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .np-snav a svg{width:17px;height:17px;opacity:.85}
