@@ -570,6 +570,64 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 @media(max-width:760px){.cso{padding:14px}.cso-2{grid-template-columns:minmax(0,1fr)}.cso-row{flex-wrap:wrap}.cso-row .cso-st{flex:1 1 28%}.cso-ar,.cso-turn{display:none}.cso-row.r2{padding:0;margin-top:8px}.cso-tr{grid-template-columns:28px 30px minmax(0,1fr) 44px 80px;gap:6px}.cso-tot{width:100%;justify-content:center}}
 .top2{padding-top:8px!important;padding-bottom:8px!important}.srch input{height:42px!important;font-size:15px}.srch>svg{top:11px!important;width:19px;height:19px}.top2 .ibtn{width:40px!important;height:40px!important}.top2 .ibtn svg{width:18px;height:18px}.prof .av{width:38px!important;height:38px!important;font-size:16px}.prof{font-size:15px}
 .cxl{top:62px!important;height:calc(100vh - 62px)!important}.cx{min-height:calc(100vh - 62px)}
+
+/* CS & IT overview: professional skin */
+.cso{--pu:#5b4bd6;--pu2:#5b4bd6;--k1:#4f3fcf;--k2:#8b80e6;--k3:#cfc9f6;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:18px;padding:26px 26px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+[data-theme=dark] .cso{--k1:#8f80ff;--k2:#5d52b8;--k3:#36306e;--card:var(--panel);--line2:var(--line)}
+.cso-h{padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:22px}
+.cso-tt{border-left:0;padding-left:0}
+.cso-tt h1{font-size:clamp(22px,2.3vw,30px)}
+.cso-tt h1 span{color:var(--pu)}
+.cso-tt p{letter-spacing:.14em;font-size:11.5px;margin-top:6px}
+.cso-tot{background:none!important;box-shadow:none!important;color:var(--tx)!important;border:1px solid var(--line2);border-radius:14px;padding:10px 18px;font:700 15px Inter,sans-serif;flex-direction:column;align-items:flex-end;gap:0}
+.cso-tot svg{display:none}
+.cso-tot span{font-size:13px;color:var(--mu);font-weight:600}
+.cso-tot b{font:800 28px/1 "Plus Jakarta Sans",sans-serif;color:var(--pu)}
+.cso-c{border-radius:14px;box-shadow:none}
+.cso-c h2{background:none!important;color:var(--tx)!important;border-bottom:1px solid var(--line2);font:700 16px Inter,sans-serif;padding:14px 18px}
+.cso-c h2 svg{color:var(--pu);width:20px;height:20px}
+.cso-c h2 small{color:var(--mu);font-size:13px}
+.cso-c h2 em{background:none;color:var(--mu);border:1px solid var(--line2);font-size:12px}
+.cso-tr{border-radius:8px;grid-template-columns:30px 32px minmax(0,1fr) 72px 92px}
+.cso-tr:not(.hd):nth-child(odd){background:none}
+.cso-tr:not(.hd){border-bottom:1px solid var(--line2);border-radius:0}
+.cso-tr:not(.hd):last-child{border-bottom:0}
+.cso-tr:not(.hd):hover{background:color-mix(in srgb,var(--pu) 6%,transparent)}
+.cso-tr.hd{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.cso-n{width:24px;height:24px;background:none;color:var(--mu);border:1px solid var(--line2);font-size:12px}
+.cso-i{color:var(--mu)}.cso-i svg{width:20px;height:20px}
+.cso-s{font-weight:500;font-size:14px}
+.cso-tr b{font:700 15px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.cso-p{font:600 12px Inter,sans-serif;padding:3px 9px;border:1px solid transparent}
+.cso-p.vh{background:#fdecee;color:#b42335;border-color:#f8cdd3}.cso-p.h{background:#fff6e0;color:#8a5a00;border-color:#f3e0a8}.cso-p.m{background:#e9f7ef;color:#16703f;border-color:#c5ead3}
+.cso-note{border:0;border-top:1px solid var(--line2);border-radius:0;margin:0;padding:12px 18px;font-size:12.5px}
+.cso-note>span:first-child{width:20px;height:20px;border-width:1.5px;font-size:12px;color:var(--mu);border-color:var(--mu)}
+.cso-turn{display:none}
+.cso-fl{padding:18px}
+.cso-row,.cso-row.r2{padding:0;margin:0;gap:4px}
+.cso-row.r2{margin-top:10px}
+.cso-st,.cso-st.p1,.cso-st.p2,.cso-st.p3,.cso-st.p4,.cso-st.p5,.cso-st.p6,.cso-st.p7,.cso-st.p8,.cso-st.p9{background:var(--card)!important;border:1px solid var(--line2);border-radius:10px;min-height:70px;position:relative}
+.cso-st:hover{border-color:var(--pu);transform:none}
+.cso-st svg,[data-theme=dark] .cso-st svg{width:20px;height:20px;color:var(--pu)}
+.cso-st b{font:700 14.5px Inter,sans-serif}
+.cso-st small{font-size:11px}
+.cso-sn{position:absolute;top:6px;left:8px;font:700 10.5px Inter,sans-serif;color:var(--mu)}
+.cso-ar{color:var(--mu)!important;display:grid;place-items:center}.cso-ar svg{width:16px;height:16px}
+.cso-2{grid-template-columns:minmax(0,1fr)}
+.cso-2 .cso-c h2{border-bottom:1px solid var(--line2)}
+.cso-dn{gap:36px;padding:20px 22px;flex-wrap:nowrap}
+.cso-pie{width:168px;height:168px}
+.cso-pie i{inset:22%;box-shadow:none;font-size:26px}
+.cso-pie span{display:none}
+.cso-lg{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cso-lg li{flex-direction:column;gap:8px;padding-left:14px;border-left:3px solid var(--line2)}
+.cso-lg li:nth-child(1){border-color:var(--k1)}.cso-lg li:nth-child(2){border-color:var(--k2)}.cso-lg li:nth-child(3){border-color:var(--k3)}
+.cso-lg i{display:none}.cso-lg .cso-pc{display:block;margin-bottom:2px;font:800 18px Inter,sans-serif;color:var(--tx);text-transform:none;letter-spacing:0}
+.cso-lg b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.cso-lg small{font-size:13.5px;color:var(--tx)}
+.cso-btn{background:var(--pu);box-shadow:none;border-radius:10px;font-size:14px}
+.cso-btn2{border-radius:10px;font-size:14px}
+@media(max-width:760px){.cso-dn{flex-direction:column;align-items:flex-start}.cso-lg{grid-template-columns:minmax(0,1fr)}.cso-tot{align-items:flex-start;width:auto}}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1074,19 +1132,19 @@ V.csov=()=>{const CS=SYL.find(x=>x.id==='cs');const ix=re=>CS?CS.s.findIndex(y=>
  const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
  const R=[['Programming & Data Structures (C)','c',10.7,'vh',/^C Prog/i],['Computer Organization & Architecture (COA)','coa',8.7,'vh',/Organi/i],['Operating Systems (OS)','os',8.3,'vh',/Operating/i],['Computer Networks (CN)','cn',7.9,'h',/Network/i],['Theory of Computation (TOC)','toc',7.9,'h',/Theory/i],['Algorithms','algo',7.6,'h',/^Algorithm/i],['Database Management Systems (DBMS)','db',7.4,'h',/Database/i],['Compiler Design (CD)','cd',6.1,'m',/Compiler/i],['Digital Logic (DL)','dl',5.9,'m',/Digital/i]];
  const ORD=[['C','c','(Prog & DS)',/^C Prog/i,'p1'],['Algo','algo','',/^Algorithm/i,'p2'],['DL','dl','',/Digital/i,'p3'],['COA','coa','',/Organi/i,'p4'],['OS','os','',/Operating/i,'p5'],['DBMS','db','',/Database/i,'p6'],['CN','cn','',/Network/i,'p7'],['TOC','toc','',/Theory/i,'p8'],['CD','cd','',/Compiler/i,'p9']];
- const step=([t,k,s,re,c])=>`<a class="cso-st ${c}" href="${go(re)}">${sv(k)}<b>${t}</b>${s?`<small>${s}</small>`:''}</a>`;
- const arr='<span class="cso-ar" aria-hidden="true">→</span>';
+ const step=([t,k,s,re,c])=>`<a class="cso-st ${c}" href="${go(re)}"><span class="cso-sn">${ORD.findIndex(o=>o[4]===c)+1}</span>${sv(k)}<b>${t}</b>${s?`<small>${s}</small>`:''}</a>`;
+ const arr='<span class="cso-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
  const vh=27.7,h=30.8,m=11.9,T=vh+h+m,a1=vh/T*360,a2=a1+h/T*360;
- return`<div class="cso"><header class="cso-h"><div class="cso-lap">${sv('c')}</div><div class="cso-tt"><h1>GATE CS 2027 – <span>CS &amp; IT (Core)</span></h1><p>Subjects • Marks • Study order</p></div><div class="cso-tot">${ic('target')}<span>Total : 72 Marks</span></div></header>
+ return`<div class="cso"><header class="cso-h"><div class="cso-tt"><h1>GATE CS 2027 – <span>CS &amp; IT (Core)</span></h1><p>Subjects • Marks • Study order</p></div><div class="cso-tot"><b>72</b><span>total marks</span></div></header>
  <div class="cso-g">
   <section class="cso-c cso-w"><h2>${ic('layers')}Subject-wise Weightage <small>(Historical Avg.)</small></h2><div class="cso-tb"><div class="cso-tr hd"><span>#</span><span></span><span>Subject</span><span>Avg. Marks</span><span>Priority</span></div>${R.map(([n,k,mk,p,re],i)=>`<a class="cso-tr" href="${go(re)}"><span class="cso-n">${i+1}</span><span class="cso-i">${sv(k)}</span><span class="cso-s">${esc(n)}</span><b>${mk}</b><span class="cso-p ${P[p][1]}">${P[p][0]}</span></a>`).join('')}</div>
    <p class="cso-note"><span>i</span><span><b>* Avg. Marks:</b> historical average per paper (2017 – 2026), not a fixed allocation for 2027.</span></p></section>
   <div class="cso-r">
    <section class="cso-c"><h2>${ic('target')}Recommended Study Order <em>(Dependency-based)</em></h2><div class="cso-fl"><div class="cso-row">${ORD.slice(0,5).map(step).join(arr)}</div><div class="cso-turn" aria-hidden="true"></div><div class="cso-row r2">${ORD.slice(5).map(step).join(arr)}</div></div></section>
    <div class="cso-2">
-    <section class="cso-c"><h2><svg class="cso-bi" viewBox="0 0 24 24"><path d="M5 20V13M10 20V8M15 20v-4M20 20V5"/></svg>Marks Distribution (72)</h2><div class="cso-dn"><div class="cso-pie" style="background:conic-gradient(#9b6bff 0 ${a1}deg,#ffd04d ${a1}deg ${a2}deg,#3fd9a8 ${a2}deg 360deg)"><i>72<small>Marks</small></i><span style="--a:${a1/2}deg">${Math.round(vh/72*100)}%</span><span style="--a:${(a1+a2)/2}deg">${Math.round(h/72*100)}%</span><span style="--a:${(a2+360)/2}deg">${Math.round(m/72*100)}%</span></div>
-     <ul class="cso-lg"><li><i style="background:#9b6bff"></i><div><b>Very High</b><small>(≈ ${vh} marks)<br>C, COA, OS</small></div></li><li><i style="background:#ffd04d"></i><div><b>High</b><small>(≈ ${h} marks)<br>CN, TOC, Algo, DBMS</small></div></li><li><i style="background:#3fd9a8"></i><div><b>Medium</b><small>(≈ ${m} marks)<br>CD, DL</small></div></li></ul></div></section>
-    <section class="cso-c"><h2><svg class="cso-bi" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Key Takeaways</h2><ul class="cso-kt"><li>CS &amp; IT carries <b>72%</b> of the paper.</li><li>Focus more on <b>C, COA and OS</b> (≈ 27–28 marks).</li><li>Next cover <b>CN, TOC, Algorithms and DBMS</b> (≈ 31 marks).</li><li>Finally, complete <b>CD and DL</b> (≈ 12 marks).</li></ul></section>
+    <section class="cso-c"><h2><svg class="cso-bi" viewBox="0 0 24 24"><path d="M5 20V13M10 20V8M15 20v-4M20 20V5"/></svg>Marks Distribution (72)</h2><div class="cso-dn"><div class="cso-pie" style="background:conic-gradient(var(--k1) 0 ${a1}deg,var(--k2) ${a1}deg ${a2}deg,var(--k3) ${a2}deg 360deg)"><i>72<small>Marks</small></i><span style="--a:${a1/2}deg">${Math.round(vh/72*100)}%</span><span style="--a:${(a1+a2)/2}deg">${Math.round(h/72*100)}%</span><span style="--a:${(a2+360)/2}deg">${Math.round(m/72*100)}%</span></div>
+     <ul class="cso-lg"><li><i style="background:var(--k1)"></i><div><b>Very High</b><small><b class="cso-pc">${Math.round(vh/72*100)}%</b>≈ ${vh} marks<br>C, COA, OS</small></div></li><li><i style="background:var(--k2)"></i><div><b>High</b><small><b class="cso-pc">${Math.round(h/72*100)}%</b>≈ ${h} marks<br>CN, TOC, Algo, DBMS</small></div></li><li><i style="background:var(--k3)"></i><div><b>Medium</b><small><b class="cso-pc">${Math.round(m/72*100)}%</b>≈ ${m} marks<br>CD, DL</small></div></li></ul></div></section>
+
    </div>
    <div class="cso-cta"><a class="cso-btn" href="#syl/cs">Start studying in Concepts ${ic('chr')}</a><a class="cso-btn2" href="#subjects">${ic('arl')} All subjects</a></div>
   </div></div></div>`};
