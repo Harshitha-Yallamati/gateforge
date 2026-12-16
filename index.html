@@ -647,6 +647,16 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .cs3-tr:hover{background:color-mix(in srgb,#6d5dfc 11%,transparent)}
 .cs3-tt{flex:1;min-width:0;font-weight:600}
 .cs3-ts{flex:none;font-size:12px;color:var(--mute)}.cs3-tr.dn .cs3-ts{color:#0f9a63;font-weight:700}
+/* banner section tabs */
+.sectabs.sbt{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.sectabs.sbt a{position:relative;display:block;width:250px;height:56px;padding:0!important;border-radius:12px!important;overflow:hidden;border:2px solid transparent!important;background:var(--panel)!important;box-shadow:0 2px 8px rgba(40,30,90,.08);opacity:.78;transition:opacity .15s,transform .15s,box-shadow .15s}
+.sectabs.sbt a img{display:block;width:100%;height:100%;object-fit:cover}
+.sectabs.sbt a:hover{opacity:1;transform:translateY(-1px)}
+.sectabs.sbt a.on{opacity:1;border-color:var(--pk)!important;box-shadow:0 6px 16px rgba(91,70,224,.25)}
+.sbt-cs span{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding-left:14px;font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);background:linear-gradient(90deg,rgba(40,20,80,.55),rgba(40,20,80,0) 70%)}
+.sbt-cs span b{font:800 15px ui-monospace,monospace}
+.sbt-ga img{object-position:left center}.sbt-em img{object-position:left center}
+@media(max-width:600px){.sectabs.sbt{gap:8px;flex-wrap:nowrap;overflow-x:auto}.sectabs.sbt a{flex:none;width:200px;height:46px}}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1502,7 +1512,7 @@ V.share=()=>`<div id="npShare"></div>`;
 V.share.after=()=>loadNotes().then(()=>{const r=$('#npShare');r&&NP.mountShared(r,V.share.t||'')});
 (()=>{const q=location.search,hh=location.hash;if(/[?&](code|error_description)=/.test(q)||/(access_token|error_description)=/.test(hh)){loadNotes().then(()=>NP.auth()).then(()=>{history.replaceState(null,'',location.pathname+'#notes');render()}).catch(()=>{})}
  else{let rem=null;try{rem=localStorage.getItem('np_rem')}catch(e){}if(rem)(window.requestIdleCallback||setTimeout)(()=>loadNotes().then(()=>NP.bg()).catch(()=>{}),4000)}})();
-function secTabs(base,cur){return`<div class="pyf sectabs">${[['cs','CS & IT'],['em','Engineering Mathematics'],['ga','General Aptitude']].map(([id,n])=>`<a class="${id===cur?'on':''}" href="#${base}/${id}" aria-current="${id===cur}">${n}</a>`).join('')}</div>`}
+function secTabs(base,cur){return`<div class="sectabs sbt">${[['cs','CS & IT'],['em','Engineering Mathematics'],['ga','General Aptitude']].map(([id,n])=>`<a class="sbt-${id} ${id===cur?'on':''}" href="#${base}/${id}" aria-current="${id===cur}" aria-label="${n}" title="${n}"><img src="/hero/tabs/${id}.webp" alt="">${id==='cs'?'<span><b>&lt;/&gt;</b> CS &amp; IT</span>':''}</a>`).join('')}</div>`}
 function motivImg(){const i=Math.floor(Date.now()/(12*3600e3))%HEROES.length;const [f,t]=HEROES[i];return`<img src="hero/${f}.webp" alt="${t}" decoding="async">`}
 function heroHtml(){const i=Math.floor(Date.now()/(12*3600e3))%HEROES.length;const [f,t]=HEROES[i];return`<figure class="hero"><img src="hero/${f}.webp" alt="${t}" width="1600" height="533" decoding="async"></figure>`}
 const reRender=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
