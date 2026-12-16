@@ -493,6 +493,81 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 :root:not([data-theme=dark]) .sbt b{color:#17153a}
 :root:not([data-theme=dark]) .sbt small{color:#6b7089}
 :root:not([data-theme=dark]) .sbt-i{color:#fff}
+/* CS & IT overview */
+.cso{--pu:#6c4ee0;--pu2:#8b6cf0;--card:#fff;--line2:#e9e3fb;--tx:#1d1640;--mu:#5f5a7f;background:radial-gradient(900px 400px at 90% 0,#efe7ff 0,transparent 60%),linear-gradient(180deg,#f8f5ff,#fbfaff);border:1px solid var(--line2);border-radius:24px;padding:22px;color:var(--tx)}
+[data-theme=dark] .cso{--card:#191637;--line2:#2c2860;--tx:#efeaff;--mu:#aaa4d0;background:radial-gradient(900px 400px at 90% 0,#3a2a7a 0,transparent 60%),linear-gradient(180deg,#161233,#0f0c26);color-scheme:dark}
+.cso svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cso-h{display:flex;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.cso-lap{width:76px;height:58px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4c3aa8,#7d5cf0);color:#fff;box-shadow:0 8px 20px rgba(108,78,224,.3)}
+.cso-lap svg{width:32px;height:32px}
+.cso-tt{flex:1;min-width:260px;border-left:3px solid var(--pu);padding-left:18px}
+.cso-tt h1{margin:0;font:800 clamp(24px,3vw,40px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:var(--tx)}
+.cso-tt h1 span{color:var(--pu2)}
+.cso-tt p{margin:8px 0 0;letter-spacing:.32em;text-transform:uppercase;font:600 13px Inter,sans-serif;color:var(--mu)}
+.cso-tot{display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:18px;background:linear-gradient(90deg,#5b3fd0,#7d5cf0);color:#fff;font:800 clamp(18px,1.8vw,26px) "Plus Jakarta Sans",sans-serif;box-shadow:0 10px 26px rgba(91,63,208,.3)}
+.cso-tot svg{width:30px;height:30px}
+.cso-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px}
+.cso-c{background:var(--card);border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(90,70,180,.07)}
+.cso-c h2{display:flex;align-items:center;gap:10px;margin:0;padding:14px 18px;background:linear-gradient(90deg,#5b3fd0,#7d5cf0);color:#fff;font:700 clamp(16px,1.4vw,20px) "Plus Jakarta Sans",sans-serif}
+.cso-c h2 svg{width:24px;height:24px;flex:none}
+.cso-c h2 small{font:500 14px Inter,sans-serif;opacity:.85}
+.cso-c h2 em{margin-left:auto;font:500 12.5px Inter,sans-serif;font-style:normal;background:rgba(255,255,255,.9);color:#4b35b8;padding:4px 10px;border-radius:999px}
+.cso-2 .cso-c h2{background:none;color:var(--tx);border-bottom:1px solid var(--line2)}
+.cso-2 .cso-c h2 svg{color:var(--pu2)}
+.cso-tb{padding:4px 10px 6px}
+.cso-tr{display:grid;grid-template-columns:34px 40px minmax(0,1fr) 72px 98px;align-items:center;gap:8px;padding:9px 8px;border-radius:12px;text-decoration:none;color:var(--tx)}
+.cso-tr:not(.hd):nth-child(odd){background:color-mix(in srgb,var(--pu) 5%,transparent)}
+.cso-tr:not(.hd):hover{background:color-mix(in srgb,var(--pu) 12%,transparent)}
+.cso-tr.hd{font:700 13.5px Inter,sans-serif;color:var(--tx);padding-top:12px}
+.cso-tr.hd span:nth-child(4),.cso-tr b{text-align:center}
+.cso-tr.hd span:last-child{text-align:center}
+.cso-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pu);color:#fff;font:700 13px Inter,sans-serif}
+.cso-i{color:var(--pu2)}.cso-i svg{width:26px;height:26px}
+.cso-s{font:600 14px/1.25 Inter,sans-serif}
+.cso-tr b{font:700 16px Inter,sans-serif}
+.cso-p{justify-self:center;padding:5px 10px;border-radius:999px;font:700 12.5px Inter,sans-serif;white-space:nowrap}
+.cso-p.vh{background:#ffe1e6;color:#c81e45}.cso-p.h{background:#fff3b8;color:#8a5a00}.cso-p.m{background:#d4f7e5;color:#127a4a}
+[data-theme=dark] .cso-p.vh{background:#4a1a2c;color:#ff8fa8}[data-theme=dark] .cso-p.h{background:#4a3a10;color:#ffd666}[data-theme=dark] .cso-p.m{background:#123d2c;color:#6ee7b7}
+.cso-note{display:flex;gap:12px;align-items:center;margin:8px 14px 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);font-size:13.5px;color:var(--mu)}
+.cso-note>span:first-child{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--pu);color:var(--pu);display:grid;place-items:center;font:800 14px Georgia,serif}
+.cso-note b{color:var(--tx)}
+.cso-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.cso-fl{padding:16px;position:relative}
+.cso-row{display:flex;align-items:center;gap:6px}
+.cso-row.r2{padding:0 7% 0 4%;margin-top:22px}
+.cso-turn{position:absolute;right:22px;left:40px;top:calc(50% - 4px);height:24px;border:2px solid var(--pu2);border-top:0;border-radius:0 0 14px 14px;opacity:.6;pointer-events:none}
+.cso-st{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px;padding:8px 4px;border-radius:14px;text-decoration:none;color:var(--tx);position:relative;z-index:1;transition:transform .12s}
+.cso-st:hover{transform:translateY(-2px)}
+.cso-st svg{width:26px;height:26px;color:#4b35b8}
+.cso-st b{font:800 17px "Plus Jakarta Sans",sans-serif}
+.cso-st small{font-size:11.5px;color:var(--mu)}
+.cso-st.p1,.cso-st.p5{background:#e3dcff}.cso-st.p2,.cso-st.p8{background:#ffdbe9}.cso-st.p3{background:#eadfff}.cso-st.p4{background:#ffe6cc}.cso-st.p6{background:#d8f6ec}.cso-st.p7{background:#dceeff}.cso-st.p9{background:#e5e3fb}
+[data-theme=dark] .cso-st{filter:none}[data-theme=dark] .cso-st.p1,[data-theme=dark] .cso-st.p5{background:#2e2768}[data-theme=dark] .cso-st.p2,[data-theme=dark] .cso-st.p8{background:#4a2140}[data-theme=dark] .cso-st.p3{background:#33275e}[data-theme=dark] .cso-st.p4{background:#4a3218}[data-theme=dark] .cso-st.p6{background:#163f37}[data-theme=dark] .cso-st.p7{background:#1b3354}[data-theme=dark] .cso-st.p9{background:#2a2a5a}
+[data-theme=dark] .cso-st svg{color:#c9b8ff}
+.cso-ar{flex:none;color:#4b35b8;font:800 22px Inter,sans-serif}
+[data-theme=dark] .cso-ar{color:#b39dff}
+.cso-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.cso-bi{width:24px;height:24px}
+.cso-dn{display:flex;align-items:center;gap:20px;padding:16px 18px;flex-wrap:wrap}
+.cso-pie{position:relative;width:190px;height:190px;flex:none;border-radius:50%}
+.cso-pie i{position:absolute;inset:28%;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;font:800 30px/1 "Plus Jakarta Sans",sans-serif;font-style:normal;color:var(--tx);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.cso-pie i small{display:block;font:700 14px Inter,sans-serif;margin-top:4px}
+.cso-pie span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translateY(-78px) rotate(calc(-1*var(--a))) translate(-50%,-50%);font:800 14px Inter,sans-serif;color:#1d1640}
+.cso-lg{list-style:none;margin:0;padding:0;display:grid;gap:12px;flex:1;min-width:160px}
+.cso-lg li{display:flex;gap:10px}
+.cso-lg i{width:18px;height:18px;border-radius:4px;flex:none;margin-top:2px}
+.cso-lg b{display:block;font-size:15px}
+.cso-lg small{color:var(--mu);font-size:13px}
+.cso-kt{list-style:none;margin:0;padding:14px 18px 18px;display:grid;gap:12px}
+.cso-kt li{position:relative;padding-left:32px;font-size:14.5px;line-height:1.4}
+.cso-kt li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:6px;background:var(--pu);color:#fff;display:grid;place-items:center;font:800 13px Inter,sans-serif}
+.cso-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.cso-btn,.cso-btn2{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;text-decoration:none;font:700 14.5px Inter,sans-serif}
+.cso-btn{background:linear-gradient(90deg,#5b3fd0,#7d5cf0);color:#fff;box-shadow:0 8px 20px rgba(91,63,208,.25)}
+.cso-btn2{border:1px solid var(--line2);color:var(--tx);background:var(--card)}
+.cso-btn svg,.cso-btn2 svg{width:18px;height:18px}
+@media(max-width:1280px){.cso-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cso{padding:14px}.cso-2{grid-template-columns:minmax(0,1fr)}.cso-row{flex-wrap:wrap}.cso-row .cso-st{flex:1 1 28%}.cso-ar,.cso-turn{display:none}.cso-row.r2{padding:0;margin-top:8px}.cso-tr{grid-template-columns:28px 30px minmax(0,1fr) 44px 80px;gap:6px}.cso-tot{width:100%;justify-content:center}}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -979,7 +1054,7 @@ V.subjects=()=>{const hl=V.subjects.hl||'';const ex=V.subjects.ex||(V.subjects.e
   <div class="sbk-pr"><span>Syllabus Progress</span><b>${p}%</b></div><div class="sbk-bar"><i style="width:${p}%"></i></div>
   <div class="sbk-th"><b>Major Topics (${S0.s.length})</b>${S0.s.length>4?`<button type="button" data-act="sbAll" data-id="${id}">${all?'Show less':'View all'} ${SI.arr}</button>`:''}</div>
   <ul class="sbk-tl">${list.map(x=>{const i=S0.s.indexOf(x);const d=sylPct(id,i)===100;return`<li><a href="#syl/${id}/${i}" class="${d?'dn':''}"><span class="cb">${d?SI.ok:''}</span>${esc(x.n.replace(/ \(.*\)/,''))}<em>${sylPct(id,i)}%</em></a></li>`}).join('')}${!all&&S0.s.length>4?`<li class="more">… and ${S0.s.length-4} more</li>`:''}</ul>
-  <a class="sbk-go" href="#syl/${id}">Explore Syllabus ${SI.arr}</a></article>`};
+  <a class="sbk-go" href="${id==='cs'?'#subjects/cs':'#syl/'+id}">Explore Syllabus ${SI.arr}</a></article>`};
  const tile=(act,href,icn,t,s)=>`<${href?'a href="'+href+'"':'button type="button" data-act="'+act+'"'} class="sbt"><span class="sbt-i">${icn}</span><span><b>${t}</b><small>${s}</small></span></${href?'a':'button'}>`;
  return`<div class="sbl2"><header class="sbl2-h"><div class="sbl2-ht"><span class="sbl2-ic">${ic('layers')}</span><div><h1>Subjects</h1><p>Explore the complete GATE CS 2027 syllabus, chapter-wise concepts, formulas and PYQs.</p></div></div><img src="/hero/subjects/banner.webp" alt=""></header>
  <div class="sbl2-g">${order.map(card).join('')}</div>
@@ -991,6 +1066,28 @@ function sbWeight(){const rows=SYL.flatMap(x=>x.s.map((y,si)=>[x.id,si,y.n,SBW.w
  sbModal('Subject-wise weightage',`<p class="mute" style="margin:0 0 12px;font-size:13.5px">Average marks per paper across the ${SBW.n} official papers from 2022 to 2026, with about how many questions each subject gets. Subjects are tagged by us, so treat this as a guide.</p><div class="sbbars">${rows.map(([id,si,n,w])=>`<a href="#syl/${id}/${si}" data-x><span>${esc(n.replace(/ \(.*\)/,''))}</span>${bar(100*w.a/mx)}<b>${w.a} <small class="mute">· ${w.q} q</small></b></a>`).join('')}</div>`)}
 function sbPattern(){const rows=SYL.flatMap(x=>x.s.map((y,si)=>[x.id,SBW.w[x.id+'.'+si]])).filter(r=>r[1]);const tot=id=>({cs:72,em:13,ga:15})[id];
  sbModal('GATE CS exam pattern',`<ul class="sbpat"><li><b>65</b><span>questions</span></li><li><b>100</b><span>marks</span></li><li><b>3 h</b><span>duration</span></li></ul><table class="sbtab"><tbody><tr><td>General Aptitude</td><td class="n"><b>${tot('ga')}</b> marks</td></tr><tr><td>Engineering Mathematics (incl. Discrete)</td><td class="n"><b>${tot('em')}</b> marks</td></tr><tr><td>Core CS subjects</td><td class="n"><b>${tot('cs')}</b> marks</td></tr></tbody></table><p class="mute" style="font-size:13.5px;margin:12px 0 0">Question types: MCQ, MSQ and NAT, worth 1 or 2 marks. A wrong MCQ costs 1/3 of its marks (1-mark) or 2/3 (2-mark). MSQ and NAT have no negative marking. One 3-hour paper with an on-screen virtual calculator.</p>`)}
+V.csov=()=>{const CS=SYL.find(x=>x.id==='cs');const ix=re=>CS?CS.s.findIndex(y=>re.test(y.n)):-1;const go=re=>{const i=ix(re);return i>=0?`#syl/cs/${i}`:'#syl/cs'};
+ const P={vh:['Very High','vh'],h:['High','h'],m:['Medium','m']};
+ const IC={c:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',coa:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',os:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.5"/>',cn:'<circle cx="12" cy="12" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l4 4M17.5 6.5l-4 4M6.5 17.5l4-4M17.5 17.5l-4-4"/>',toc:'<path d="M5 20 12 4l7 16M8 13h8"/>',algo:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',cd:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M10 12l-2 2 2 2M14 12l2 2-2 2"/>',dl:'<path d="M3 9h4M3 15h4M7 5h5a7 7 0 0 1 0 14H7zM19 12h2"/>'};
+ const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+ const R=[['Programming & Data Structures (C)','c',10.7,'vh',/^C Prog/i],['Computer Organization & Architecture (COA)','coa',8.7,'vh',/Organi/i],['Operating Systems (OS)','os',8.3,'vh',/Operating/i],['Computer Networks (CN)','cn',7.9,'h',/Network/i],['Theory of Computation (TOC)','toc',7.9,'h',/Theory/i],['Algorithms','algo',7.6,'h',/^Algorithm/i],['Database Management Systems (DBMS)','db',7.4,'h',/Database/i],['Compiler Design (CD)','cd',6.1,'m',/Compiler/i],['Digital Logic (DL)','dl',5.9,'m',/Digital/i]];
+ const ORD=[['C','c','(Prog & DS)',/^C Prog/i,'p1'],['Algo','algo','',/^Algorithm/i,'p2'],['DL','dl','',/Digital/i,'p3'],['COA','coa','',/Organi/i,'p4'],['OS','os','',/Operating/i,'p5'],['DBMS','db','',/Database/i,'p6'],['CN','cn','',/Network/i,'p7'],['TOC','toc','',/Theory/i,'p8'],['CD','cd','',/Compiler/i,'p9']];
+ const step=([t,k,s,re,c])=>`<a class="cso-st ${c}" href="${go(re)}">${sv(k)}<b>${t}</b>${s?`<small>${s}</small>`:''}</a>`;
+ const arr='<span class="cso-ar" aria-hidden="true">→</span>';
+ const vh=27.7,h=30.8,m=11.9,T=vh+h+m,a1=vh/T*360,a2=a1+h/T*360;
+ return`<div class="cso"><header class="cso-h"><div class="cso-lap">${sv('c')}</div><div class="cso-tt"><h1>GATE CS 2027 – <span>CS &amp; IT (Core)</span></h1><p>Subjects • Marks • Study order</p></div><div class="cso-tot">${ic('target')}<span>Total : 72 Marks</span></div></header>
+ <div class="cso-g">
+  <section class="cso-c cso-w"><h2>${ic('layers')}Subject-wise Weightage <small>(Historical Avg.)</small></h2><div class="cso-tb"><div class="cso-tr hd"><span>#</span><span></span><span>Subject</span><span>Avg. Marks</span><span>Priority</span></div>${R.map(([n,k,mk,p,re],i)=>`<a class="cso-tr" href="${go(re)}"><span class="cso-n">${i+1}</span><span class="cso-i">${sv(k)}</span><span class="cso-s">${esc(n)}</span><b>${mk}</b><span class="cso-p ${P[p][1]}">${P[p][0]}</span></a>`).join('')}</div>
+   <p class="cso-note"><span>i</span><span><b>* Avg. Marks:</b> historical average per paper (2017 – 2026), not a fixed allocation for 2027.</span></p></section>
+  <div class="cso-r">
+   <section class="cso-c"><h2>${ic('target')}Recommended Study Order <em>(Dependency-based)</em></h2><div class="cso-fl"><div class="cso-row">${ORD.slice(0,5).map(step).join(arr)}</div><div class="cso-turn" aria-hidden="true"></div><div class="cso-row r2">${ORD.slice(5).map(step).join(arr)}</div></div></section>
+   <div class="cso-2">
+    <section class="cso-c"><h2><svg class="cso-bi" viewBox="0 0 24 24"><path d="M5 20V13M10 20V8M15 20v-4M20 20V5"/></svg>Marks Distribution (72)</h2><div class="cso-dn"><div class="cso-pie" style="background:conic-gradient(#9b6bff 0 ${a1}deg,#ffd04d ${a1}deg ${a2}deg,#3fd9a8 ${a2}deg 360deg)"><i>72<small>Marks</small></i><span style="--a:${a1/2}deg">${Math.round(vh/72*100)}%</span><span style="--a:${(a1+a2)/2}deg">${Math.round(h/72*100)}%</span><span style="--a:${(a2+360)/2}deg">${Math.round(m/72*100)}%</span></div>
+     <ul class="cso-lg"><li><i style="background:#9b6bff"></i><div><b>Very High</b><small>(≈ ${vh} marks)<br>C, COA, OS</small></div></li><li><i style="background:#ffd04d"></i><div><b>High</b><small>(≈ ${h} marks)<br>CN, TOC, Algo, DBMS</small></div></li><li><i style="background:#3fd9a8"></i><div><b>Medium</b><small>(≈ ${m} marks)<br>CD, DL</small></div></li></ul></div></section>
+    <section class="cso-c"><h2><svg class="cso-bi" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Key Takeaways</h2><ul class="cso-kt"><li>CS &amp; IT carries <b>72%</b> of the paper.</li><li>Focus more on <b>C, COA and OS</b> (≈ 27–28 marks).</li><li>Next cover <b>CN, TOC, Algorithms and DBMS</b> (≈ 31 marks).</li><li>Finally, complete <b>CD and DL</b> (≈ 12 marks).</li></ul></section>
+   </div>
+   <div class="cso-cta"><a class="cso-btn" href="#syl/cs">Start studying in Concepts ${ic('chr')}</a><a class="cso-btn2" href="#subjects">${ic('arl')} All subjects</a></div>
+  </div></div></div>`};
 V.learn=()=>{const s=V.learn.s||'em';const sub=SB[s];const ts=topicStats();
  return`<div class="row" style="margin-bottom:14px"><label style="flex:1;max-width:420px">Subject<select id="lSub">${subjOpts(s)}</select></label></div>
  <div class="grid"><section class="card span2"><h2>${esc(sub.n)}</h2><p class="mute">Tick a topic when you've learnt it; that starts its five spaced revisions. Set your confidence so the planner knows what to push forward. Est. weight about ${sub.w} marks.</p>
@@ -1302,7 +1399,7 @@ V.setup=()=>{const t=S.cfg.theme||'light';const TH=[['light','Light','The defaul
  <section class="card"><h2>Your data</h2><p>Progress saves in this browser only. Use Copy backup and Restore backup to move it to another device.</p><div class="row"><button data-act="copyData">Copy backup (JSON)</button><button data-act="showImp">Restore backup</button><button data-act="reset">Reset everything</button></div><div id="dataBox"></div></section></div>`}
 
 /* ---------- render & events ---------- */
-function render(){header();sprog();let h=(location.hash||'').slice(1);if(window.NP&&NP.flush){NP.flush();if(h!=='notes')NP.unmount()}if(h.startsWith('share/')){V.share.t=h.slice(6);h='share'}if(h.startsWith('paper/')){V.paper.pid!==h.slice(6)&&(V.paper.open=0,V.paper.f='',V.paper.allT=0);V.paper.pid=h.slice(6);h='paper'}const raw=h;if(h.startsWith('syl')){const q=h.split('/').slice(1);V.syl.p=[q[0]||'cs',q[1]!=null&&q[1]!==''?+q[1]:null,q[2]!=null?+q[2]:0];h='syl'}if(h==='formulas'||h.startsWith('formulas/')){const q=h.split('/').slice(1);V.formulas.p=[q[0]||V.formulas.p[0]||'cs',q[1]!=null&&q[1]!==''?+q[1]:null];h='formulas'}if(h==='subjects'){V.subjects.hl=''}if(h.startsWith('subjects/')){V.subjects.hl=h.slice(9);h='subjects'}if(h.startsWith('learn/')){V.learn.s={cs:'c',em:'em',ga:'ga'}[h.slice(6)]||V.learn.s;h='learn'}const v=V[h]?h:'dashboard';const nv=v==='paper'?(IITMY.includes((paperInfo(V.paper.pid)||{}).y)?'iitm':'papers'):v;const navKey=h=>h==='syl/cs'?'syl':h==='formulas/cs'?'formulas':h;const navL=$$('#nav a');const exact=navL.some(a=>a.dataset.h===raw&&!['syl/cs','formulas/cs'].includes(raw));navL.forEach(a=>a.classList.toggle('act',exact?a.dataset.h===raw:navKey(a.dataset.h)===nv));if(MORE.some(x=>x[0]===v))$('#moreGrp').open=true;$('#shell').classList.remove('navopen');closeMenus();needOff();$('#view').innerHTML=(v==='tt'?heroHtml():'')+(v==='syl'?secTabs('syl',V.syl.p[0]):v==='formulas'?secTabs('formulas',V.formulas.p[0]):'')+V[v]();V[v].after&&V[v].after();if(localStorage.gf_cxcol==='1')$$('.cx').forEach(c=>c.classList.add('cxcol'));math($('#view'));if(SCROLLRES){SCROLLRES=0;setTimeout(()=>{const a=$('#resAnchor');if(a&&a.firstElementChild)a.scrollIntoView({behavior:'smooth',block:'start'})},60)}}
+function render(){header();sprog();let h=(location.hash||'').slice(1);if(window.NP&&NP.flush){NP.flush();if(h!=='notes')NP.unmount()}if(h.startsWith('share/')){V.share.t=h.slice(6);h='share'}if(h.startsWith('paper/')){V.paper.pid!==h.slice(6)&&(V.paper.open=0,V.paper.f='',V.paper.allT=0);V.paper.pid=h.slice(6);h='paper'}const raw=h;if(h.startsWith('syl')){const q=h.split('/').slice(1);V.syl.p=[q[0]||'cs',q[1]!=null&&q[1]!==''?+q[1]:null,q[2]!=null?+q[2]:0];h='syl'}if(h==='formulas'||h.startsWith('formulas/')){const q=h.split('/').slice(1);V.formulas.p=[q[0]||V.formulas.p[0]||'cs',q[1]!=null&&q[1]!==''?+q[1]:null];h='formulas'}if(h==='subjects'){V.subjects.hl=''}if(h==='subjects/cs'){h='csov'}else if(h.startsWith('subjects/')){V.subjects.hl=h.slice(9);h='subjects'}if(h.startsWith('learn/')){V.learn.s={cs:'c',em:'em',ga:'ga'}[h.slice(6)]||V.learn.s;h='learn'}const v=V[h]?h:'dashboard';const nv=v==='paper'?(IITMY.includes((paperInfo(V.paper.pid)||{}).y)?'iitm':'papers'):v;const navKey=h=>h==='syl/cs'?'syl':h==='formulas/cs'?'formulas':h;const navL=$$('#nav a');const exact=navL.some(a=>a.dataset.h===raw&&!['syl/cs','formulas/cs'].includes(raw));navL.forEach(a=>a.classList.toggle('act',exact?a.dataset.h===raw:navKey(a.dataset.h)===nv));if(MORE.some(x=>x[0]===v))$('#moreGrp').open=true;$('#shell').classList.remove('navopen');closeMenus();needOff();$('#view').innerHTML=(v==='tt'?heroHtml():'')+(v==='syl'?secTabs('syl',V.syl.p[0]):v==='formulas'?secTabs('formulas',V.formulas.p[0]):'')+V[v]();V[v].after&&V[v].after();if(localStorage.gf_cxcol==='1')$$('.cx').forEach(c=>c.classList.add('cxcol'));math($('#view'));if(SCROLLRES){SCROLLRES=0;setTimeout(()=>{const a=$('#resAnchor');if(a&&a.firstElementChild)a.scrollIntoView({behavior:'smooth',block:'start'})},60)}}
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(showRes&&showRes.v!==h&&!SCROLLRES)showRes=null;render();window.scrollTo(0,0)});
 setInterval(()=>{for(const el of $$('.qt[data-t]')){const id=el.dataset.t;if(qRes[id])continue;const s=Math.round((Date.now()-(qStart[id]||Date.now()))/1000);el.textContent=Math.floor(s/60)+':'+pad(s%60)}},1000);
 const HEROES=[['start-today','Start today.'],['make-it-happen','Make it happen.'],['build-what-matters','Build what matters.'],['rise-above','Rise above.'],['keep-going','Keep going.'],['stay-relentless','Stay relentless.'],['discipline-builds-freedom','Discipline builds freedom.'],['stay-hard','Stay hard. Keep going.']];
