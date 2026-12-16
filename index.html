@@ -639,7 +639,7 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .cs3-bc b{padding:5px 14px;border-radius:999px;background:color-mix(in srgb,#8b6cf0 18%,transparent);color:#4b3bb8}
 [data-theme=dark] .cs3-bc b{color:#cbbcff}
 .cs3-sel tr.on td{background:color-mix(in srgb,#6d5dfc 12%,transparent)!important}
-.cs3-tl{padding:0 12px 12px}
+.cs3-tl{padding:0 12px 12px}.cs2-one{grid-template-columns:minmax(0,1fr)!important}.cs2-one .cs3-d{display:none}.cs2-one .cs3-th{border-top:0}
 .cs3-th{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 6px;border-top:1px solid var(--line);font:600 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .cs3-th a{text-transform:none;letter-spacing:0;font-size:12.5px;color:#6d4df0;text-decoration:none}
 .cs3-tr{display:flex;align-items:center;gap:14px;padding:9px 8px;margin-top:3px;border-radius:12px;color:var(--ink);text-decoration:none;font:500 14px Inter,sans-serif}
@@ -1156,11 +1156,9 @@ V.csov=()=>{const CS=SYL.find(x=>x.id==='cs');const sel=V.csov.sel;const ix=re=>
  const vh=27.7,h=30.8,m=11.9,S=vh+h+m,a1=vh/S*360,a2=a1+h/S*360;
  return`<div class="cs2">
  <header class="cs4-ban"><div class="cs4-t"><h1>GATE CS 2027 – CS &amp; IT (Core)</h1><p>Subjects • Marks • Study order</p></div><div class="cs4-q"><span>“</span>Consistency Today,<br>IIT / PSU Tomorrow.<i></i></div><div class="cs4-tot"><b>72</b><small>Total Marks</small></div></header>
- <div class="cs2-g">
+ <div class="cs2-g${sel!=null?' cs2-one':''}">
   <section class="cs3-c"><header class="cs3-h">${sv('layers')}<h2>Subject-wise Weightage</h2><small>(Historical Avg.)</small></header>
    ${sel!=null&&CS&&CS.s[sel]?(()=>{const sb=CS.s[sel];const r=R.find(x=>ix(x[5])===sel)||[sb.n,'','c',0,'m',/x/];const [n,ab,k,mk,p]=r;return`<div class="cs3-bc"><a href="#subjects">Subjects</a><span>›</span><a href="#subjects/cs">CS &amp; IT</a><span>›</span><b>${esc(sb.n.replace(/\s*\(.*?\)\s*$/,''))}</b></div>
-   <table class="cs3-t cs3-sel"><thead><tr><th>#</th><th></th><th>Subject</th><th class="c">Avg. Marks</th><th class="c">Priority</th></tr></thead><tbody>
-   <tr class="on" onclick="location.href='#subjects/cs'" title="Show all subjects"><td><span class="cs3-n">${R.indexOf(r)+1}</span></td><td class="cs3-ic">${sv(k)}</td><td><b>${esc(n)}${!ab||ab==='Algo'?'':' ('+ab+')'}</b></td><td class="c cs3-mk">${mk||''}</td><td class="c">${mk?`<span class="cs3-pr p-${p}">${T[p]}</span>`:''}</td></tr></tbody></table>
    <div class="cs3-tl"><div class="cs3-th"><span>Topics (${sb.c.length})</span><a href="#subjects/cs">Show all subjects</a></div>
    ${sb.c.map((c,ci)=>{const dn=sylDone('cs',sel,ci);return`<a class="cs3-tr${dn?' dn':''}" href="#syl/cs/${sel}/${ci}"><span class="cs3-n">${ci+1}</span><span class="cs3-tt">${esc(c[0])}</span><span class="cs3-ts">${dn?'Done':c.length>1?(c.length-1)+' subtopics':''}</span></a>`}).join('')}</div></section>`})():`<table class="cs3-t"><thead><tr><th>#</th><th></th><th>Subject</th><th class="c">Avg. Marks</th><th class="c">Priority</th></tr></thead><tbody>
    ${R.map(([n,ab,k,mk,p,re],i)=>`<tr onclick="location.href='${go(re)}'"><td><span class="cs3-n">${i+1}</span></td><td class="cs3-ic">${sv(k)}</td><td><a href="${go(re)}">${esc(n)}${ab==='Algo'?'':' ('+ab+')'}</a></td><td class="c cs3-mk">${mk}</td><td class="c"><span class="cs3-pr p-${p}">${T[p]}</span></td></tr>`).join('')}
