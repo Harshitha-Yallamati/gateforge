@@ -829,6 +829,18 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .q2pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
 .q2pager span{font-weight:600;color:var(--mute)}
 @media(max-width:1000px){.q2wrap{grid-template-columns:minmax(0,1fr)}.q2pal{position:static;order:-1}}
+/* chapter files */
+.cf{margin:4px 0 16px}.cf-h{margin:0 0 10px;font:600 15px Inter,sans-serif;color:var(--ink)}.cf-e{padding:14px 0}
+.cf-l{display:flex;flex-direction:column;gap:10px}
+.cf-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);flex-wrap:wrap}
+.cf-ic{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 11px Inter,sans-serif;color:#dc2626;background:color-mix(in srgb,#dc2626 10%,transparent)}
+.cf-t{flex:1;min-width:160px;display:flex;flex-direction:column;gap:2px}.cf-t b{font:600 15px Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}.cf-t small{color:var(--mute);font-size:12.5px}
+.cf-i .k2-b{padding:8px 14px}.cf-del{color:#dc2626!important}
+.cf-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.cf-f input[type=text]{flex:1;min-width:200px}.cf-msg{margin-top:8px;font-size:13px;color:var(--mute)}
+.cf-pv{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:20px}
+.cf-pw{width:min(1100px,100%);height:min(92vh,100%);background:var(--panel);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.cf-ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.cf-ph b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.cf-pb{flex:1;min-height:0;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 4%,transparent)}.cf-pb iframe,.cf-pb video{width:100%;height:100%;border:0}.cf-pb img{max-width:100%;max-height:100%;object-fit:contain}.cf-np{color:var(--mute);padding:30px;text-align:center}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1101,10 +1113,10 @@ window.GFAcctFlush=acctFlush;window.GFAcctBoot=f=>acctBoot(f);
 async function acctSet(u){
  const run=async()=>{
   const owner=LS.get('gf_owner')||'';
-  if(!u){if(ACCT||owner){wipeLocal();LS.del('gf_owner')}ACCT=null;db=null;uid=null;setSync('Saved in this browser only');render();return}
+  if(!u){if(ACCT||owner){wipeLocal();LS.del('gf_owner')}ACCT=null;db=null;uid=null;CFW.id=null;CFW.ok=false;setSync('Saved in this browser only');render();return}
   if(ACCT&&ACCT.id===u.id)return;
   if(owner&&owner!==u.id)wipeLocal();
-  LS.set('gf_owner',u.id);ACCT={id:u.id,email:u.email||''};setSync('Syncing with your account…');
+  LS.set('gf_owner',u.id);ACCT={id:u.id,email:u.email||''};setTimeout(cfWho,0);setSync('Syncing with your account…');
   await dbInit()};
  acctBusy=(acctBusy||Promise.resolve()).then(run,run);return acctBusy}
 async function acctBoot(force){
@@ -1372,15 +1384,48 @@ V.syl=()=>{const [sec,si0,ci0]=V.syl.p;const S0=SYLB[sec]||SYL[0];const si=si0!=
   <div class="k2-g">${sub.c.map((c,k)=>{const subs=c.length-1;const sd=c.slice(1).filter((_,j)=>sylDone(S0.id,si,k,j)).length;const d=sylDone(S0.id,si,k);return`<a class="k2-c${d?' dn':''}" href="#syl/${S0.id}/${si}/${k}"><span class="k2-chip">CH - ${pad(k+1)}</span><span class="k2-ct">CH ${pad(k+1)} : ${esc(c[0])}</span>${chv}<span class="k2-meta">${subs?`Subtopics: <b>${sd}/${subs}</b> • `:''}Status: <b>${d?'Done':'Not done'}</b></span></a>`}).join('')}</div></div>`}
  const ch=sub.c[ci],cn=ch[0],subs=ch.slice(1),cd=sylDone(S0.id,si,ci),tid=bestTop(sub.a,cn),tab=['concepts','pyqs','ans'].includes(V.syl.tab)?V.syl.tab:'concepts',sd=subs.filter((_,k)=>sylDone(S0.id,si,ci,k)).length;
  const T2=[['concepts','Concepts'],['pyqs','PYQs'],['ans','PYQs Answers']];
- const cc=`<section class="k2-card"><div class="k2-ch"><span class="k2-ty">Concept</span><span class="k2-sm">Sample</span>${cd?'<span class="k2-ok">✓ Done</span>':''}</div><h3>${esc(cn)}: concept notes</h3><p class="k2-d">Sample concept page. Your notes for this chapter will appear here.</p>
+ const cc=`<section class="k2-card"><div class="k2-ch"><span class="k2-ty">Concept</span>${cd?'<span class="k2-ok">✓ Done</span>':''}</div><h3>${esc(cn)}</h3>
   ${subs.length?`<div class="k2-sth">Subtopics <small>${sd}/${subs.length} completed</small></div><ul class="k2-st">${subs.map((t,k)=>{const d=sylDone(S0.id,si,ci,k);return`<li><label><input type="checkbox" ${d?'checked':''} data-act="sylTick" data-id="${sylK(S0.id,si,ci,k)}"><span class="${d?'d':''}">${esc(t)}</span></label></li>`}).join('')}</ul>`:''}
   <div class="k2-act"><button class="k2-b p" data-act="sylTick" data-id="${sylK(S0.id,si,ci)}" data-v="${cd?0:1}">${cd?'Chapter done ✓':'Mark chapter done'}</button><a class="k2-b" href="#formulas/${S0.id}/${si}">Formulae</a></div></section>`;
- const qc=`<section class="k2-card"><div class="k2-ch"><span class="k2-ty pyq">PYQs</span><span class="k2-sm">Sample</span></div><h3>${esc(cn)}: previous year questions</h3><p class="k2-d">Practise GATE PYQs on this chapter. Opens on the closest topic: ${esc(TB[tid]?TB[tid].n:cn)}.</p><div class="k2-act"><a class="k2-b p" href="#topicpyq" data-act="goTp" data-id="${tid}">Practise PYQs</a></div></section>`;
- const ac=`<section class="k2-card"><div class="k2-ch"><span class="k2-ty pyq">PYQs Answers</span><span class="k2-sm">Sample</span></div><h3>${esc(cn)}: PYQ answers and solutions</h3><p class="k2-d">Sample answers slot. Answers with step-by-step solutions for this chapter's PYQs will appear here.</p><div class="k2-act"><span class="k2-b off">Answers coming soon</span></div></section>`;
- const body=tab==='pyqs'?qc:tab==='ans'?ac:cc;
+ const qc=`<section class="k2-card"><div class="k2-ch"><span class="k2-ty pyq">PYQs</span></div><h3>${esc(cn)}: previous year questions</h3><p class="k2-d">Practise GATE PYQs on this chapter. Opens on the closest topic: ${esc(TB[tid]?TB[tid].n:cn)}.</p><div class="k2-act"><a class="k2-b p" href="#topicpyq" data-act="goTp" data-id="${tid}">Practise PYQs</a></div></section>`;
+ const body=tab==='pyqs'?qc:tab==='ans'?'':cc;
  return`<div class="k2">${crumb([nm(sub.n),`#syl/${S0.id}/${si}`],[cn,''])}<div class="k2-two"><aside class="k2-l"><h4>All Chapters</h4>${sub.c.map((c,k)=>`<a class="k2-li${k===ci?' on':''}${sylDone(S0.id,si,k)?' dn':''}" href="#syl/${S0.id}/${si}/${k}"><span class="k2-chip">CH - ${pad(k+1)}</span><span>CH ${pad(k+1)} : ${esc(c[0])}</span></a>`).join('')}</aside>
- <div class="k2-r"><div class="k2-rt">${T2.map(([k,t])=>`<button type="button" class="${k===tab?'on':''}" data-act="k2Tab" data-v="${k}">${t}</button>`).join('')}</div><div class="k2-info">ⓘ <span>Sample content for now. Concepts, PYQs and PYQ answers for each chapter will be added here.</span></div>${body}
+ <div class="k2-r"><div class="k2-rt">${T2.map(([k,t])=>`<button type="button" class="${k===tab?'on':''}" data-act="k2Tab" data-v="${k}">${t}</button>`).join('')}</div>${body}${cfBlock(S0.id,si,ci,tab,cn)}
  <div class="k2-nav">${ci>0?`<a href="#syl/${S0.id}/${si}/${ci-1}">← ${esc(sub.c[ci-1][0])}</a>`:'<span></span>'}${ci<sub.c.length-1?`<a href="#syl/${S0.id}/${si}/${ci+1}">${esc(sub.c[ci+1][0])} →</a>`:''}</div></div></div></div>`};
+/* chapter files: anyone can preview/download; only the content uploader (checked by Supabase RLS) can upload/delete */
+const CF={},CFW={id:undefined,ok:false},CFK={concepts:'Concepts',pyqs:'PYQs',ans:'PYQs Answers'};
+const cfKey=(s,si,ci,k)=>`${s}|${si}|${ci}|${k}`;
+const cfSize=b=>b==null?'':b<1024?b+' B':b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
+async function cfWho(){const id=ACCT?ACCT.id:null;if(CFW.id===id)return;CFW.id=id;CFW.ok=false;if(!id)return;try{const sbc=await GFAuth.client();const {data}=await sbc.rpc('is_content_uploader');CFW.ok=data===true;if(CFW.ok&&location.hash.startsWith('#syl/'))reRender()}catch(e){}}
+async function cfLoad(key,force){if(CF[key]&&!force&&CF[key]!=='err')return;CF[key]=CF[key]&&CF[key]!=='err'?CF[key]:'loading';const [s,si,ci,k]=key.split('|');
+ try{const sbc=await GFAuth.client();const {data,error}=await sbc.from('chapter_files').select('id,title,path,mime,size,created_at').eq('sec',s).eq('si',+si).eq('ci',+ci).eq('kind',k).order('created_at',{ascending:true});if(error)throw error;
+  CF[key]=data.map(f=>({...f,url:sbc.storage.from('chapter-files').getPublicUrl(f.path).data.publicUrl}))}catch(e){CF[key]='err'}
+ if(location.hash.startsWith('#syl/'))reRender()}
+function cfBlock(s,si,ci,k,cn){const key=cfKey(s,si,ci,k),L=CF[key];if(!L)setTimeout(()=>cfLoad(key),0);setTimeout(cfWho,0);
+ const up=CFW.ok?`<section class="k2-card cf-up"><div class="k2-ch"><span class="k2-ty">Upload</span><span class="k2-sm">Only you can see this</span></div><h3>Add files to ${esc(CFK[k])}</h3><p class="k2-d">PDFs, images or any file up to 50 MB. Everyone can preview and download them.</p>
+  <div class="cf-f"><input type="file" id="cfFile" multiple><input type="text" id="cfTitle" maxlength="200" placeholder="Title (optional, uses the file name)"><button type="button" class="k2-b p" data-act="cfUp" data-v="${esc(key)}">Upload</button></div><div class="cf-msg" id="cfMsg"></div></section>`:'';
+ let list;
+ if(!L||L==='loading')list=`<p class="k2-d cf-e">Loading files…</p>`;
+ else if(L==='err')list=`<p class="k2-d cf-e">Couldn't load files. <button type="button" class="k2-b" data-act="cfRe" data-v="${esc(key)}">Try again</button></p>`;
+ else if(!L.length)list=`<p class="k2-d cf-e">No ${esc(CFK[k])} files uploaded for this chapter yet.</p>`;
+ else list=`<div class="cf-l">${L.map(f=>{const ext=(f.path.split('.').pop()||'').toUpperCase().slice(0,4);return`<div class="cf-i"><span class="cf-ic">${esc(ext||'FILE')}</span><div class="cf-t"><b>${esc(f.title)}</b><small>${cfSize(f.size)}${f.size!=null?' · ':''}${new Date(f.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div>
+  <button type="button" class="k2-b" data-act="cfPrev" data-v="${esc(key)}" data-id="${esc(f.id)}">Preview</button><a class="k2-b p" href="${esc(f.url+(f.url.includes('?')?'&':'?')+'download='+encodeURIComponent(f.path.split('/').pop().replace(/^\d+-[a-z0-9]+-/,'')))}" download>Download</a>${CFW.ok?`<button type="button" class="k2-b cf-del" data-act="cfDel" data-v="${esc(key)}" data-id="${esc(f.id)}" aria-label="Delete ${esc(f.title)}">Delete</button>`:''}</div>`}).join('')}</div>`;
+ return`<div class="cf"><h4 class="cf-h">${esc(CFK[k])} files</h4>${list}</div>${up}`}
+function cfPreview(f){const x=document.createElement('div');x.className='cf-pv';const m=(f.mime||'').toLowerCase(),isPdf=m.includes('pdf')||/\.pdf$/i.test(f.path),isImg=m.startsWith('image/'),isVid=m.startsWith('video/');
+ const body=isPdf?`<iframe src="${esc(f.url)}#view=FitH" title="${esc(f.title)}"></iframe>`:isImg?`<img src="${esc(f.url)}" alt="${esc(f.title)}">`:isVid?`<video src="${esc(f.url)}" controls></video>`:m.startsWith('text/')?`<iframe src="${esc(f.url)}" title="${esc(f.title)}"></iframe>`:`<p class="cf-np">Preview isn't available for this file type. Use Download to open it.</p>`;
+ x.innerHTML=`<div class="cf-pw" role="dialog" aria-modal="true" aria-label="${esc(f.title)}"><div class="cf-ph"><b>${esc(f.title)}</b><a class="k2-b p" href="${esc(f.url+(f.url.includes('?')?'&':'?')+'download=')}" download>Download</a><button type="button" class="k2-b" data-x>Close</button></div><div class="cf-pb">${body}</div></div>`;
+ const close=()=>{x.remove();document.removeEventListener('keydown',esc2)},esc2=e=>{if(e.key==='Escape')close()};
+ x.addEventListener('click',e=>{if(e.target===x||e.target.closest('[data-x]'))close()});document.addEventListener('keydown',esc2);document.body.appendChild(x);x.querySelector('[data-x]').focus()}
+async function cfUpload(key){const inp=$('#cfFile'),msg=$('#cfMsg'),files=[...(inp&&inp.files||[])];if(!files.length){msg.textContent='Choose a file first.';return}
+ const big=files.find(f=>f.size>52428800);if(big){msg.textContent=`${big.name} is over 50 MB.`;return}
+ const [s,si,ci,k]=key.split('|'),t0=($('#cfTitle').value||'').trim();const sbc=await GFAuth.client();let n=0;
+ for(const f of files){msg.textContent=`Uploading ${f.name}… (${n+1}/${files.length})`;const safe=f.name.replace(/[^\w.\-]+/g,'_').slice(-80)||'file',path=`${s}/${si}/${ci}/${k}/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
+  const {error:e1}=await sbc.storage.from('chapter-files').upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});if(e1){msg.textContent=`Upload failed for ${f.name}: ${e1.message}`;return}
+  const title=(files.length===1&&t0?t0:f.name.replace(/\.[^.]+$/,'')).slice(0,200);
+  const {error:e2}=await sbc.from('chapter_files').insert({sec:s,si:+si,ci:+ci,kind:k,title,path,mime:f.type||null,size:f.size});if(e2){await sbc.storage.from('chapter-files').remove([path]);msg.textContent=`Saving ${f.name} failed: ${e2.message}`;return}n++}
+ toast(`${n} file${n>1?'s':''} uploaded`);await cfLoad(key,true)}
+async function cfDelete(key,id){const f=(CF[key]||[]).find(x=>x.id===id);if(!f||!confirm(`Delete "${f.title}"? Everyone will lose access to it.`))return;const sbc=await GFAuth.client();
+ const {error}=await sbc.from('chapter_files').delete().eq('id',id);if(error){toast('Delete failed: '+error.message);return}await sbc.storage.from('chapter-files').remove([f.path]);toast('File deleted');await cfLoad(key,true)}
 V.syl.p=['cs'];V.syl.o={};V.syl.after=()=>{};
 V.learn=()=>{const s=V.learn.s||'em';const sub=SB[s];const ts=topicStats();
  return`<div class="row" style="margin-bottom:14px"><label style="flex:1;max-width:420px">Subject<select id="lSub">${subjOpts(s)}</select></label></div>
@@ -1813,6 +1858,10 @@ document.addEventListener('click',async e=>{if(!e.target.closest('.menu,.prof,#b
  case 'resched':reschedule();break;
  case 'planAll':V.plan.all=!V.plan.all;reRender();break;
  case 'hrs':{const s=$('#hSub').value;const d=today();const h=S.hours[d]||(S.hours[d]={});h[s]=Math.max(0,Math.round(((h[s]||0)+ +el.dataset.v)*2)/2);save('hours');reRender();break}
+ case 'cfUp':el.disabled=true;try{await cfUpload(el.dataset.v)}catch(err){const m=$('#cfMsg');if(m)m.textContent='Upload failed: '+(err.message||err)}finally{el.disabled=false}break;
+ case 'cfRe':CF[el.dataset.v]=null;cfLoad(el.dataset.v);reRender();break;
+ case 'cfPrev':{const f=(CF[el.dataset.v]||[]).find(x=>x.id===el.dataset.id);if(f)cfPreview(f);break}
+ case 'cfDel':cfDelete(el.dataset.v,el.dataset.id);break;
  case 'goTp':TPQ.s=TB[id].s;TPQ.tp=id;TPQ.page=0;TPQ.d='';TPQ.y='';if(location.hash!=='#topicpyq'){location.hash='#topicpyq';e.preventDefault()}else{e.preventDefault();render()}break;
  case 'tpSub':TPQ.s=id;TPQ.tp='';TPQ.page=0;render();break;
  case 'tpBack':e.preventDefault();TPQ.tp='';render();break;
