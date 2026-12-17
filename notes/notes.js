@@ -39,7 +39,7 @@ function idb() {
   });
   return dbp;
 }
-const tx = async (store, mode, fn) => { const d = await idb(); return new Promise((ok, bad) => { const t = d.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => ok(out && out.result !== undefined ? out.result : out); t.onerror = () => bad(t.error); t.onabort = () => bad(t.error); }); };
+const tx = async (store, mode, fn) => { const d = await idb(); return new Promise((ok, bad) => { const t = d.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => ok(out instanceof IDBRequest ? out.result : out); t.onerror = () => bad(t.error); t.onabort = () => bad(t.error); }); };
 const idbAll = () => tx('notes', 'readonly', s => s.getAll());
 const idbPut = n => tx('notes', 'readwrite', s => s.put(n));
 const idbDel = id => tx('notes', 'readwrite', s => s.delete(id));
