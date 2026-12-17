@@ -852,6 +852,9 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .qh pre{background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:8px 0;white-space:pre}
 .qh code{font-family:ui-monospace,Consolas,monospace}
 .qh table.ce-t{width:auto!important;min-width:0;border-collapse:collapse;margin:6px 8px 6px 0;display:inline-table;font-size:13.5px}.qh .ce-t th,.qh .ce-t td{border:1px solid var(--line);padding:3px 10px;text-align:center}
+.cf-mode{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin:4px 0 10px}.cf-mode button{border:0;background:none;padding:7px 14px;border-radius:8px;font:600 13.5px Inter,sans-serif;color:var(--mute);cursor:pointer;min-height:0}.cf-mode button.on{background:var(--panel);color:var(--pk);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cf-tf{display:flex;flex-direction:column;gap:10px}.cf-tf textarea{width:100%;font:14px/1.6 Inter,sans-serif;resize:vertical;min-height:200px}
+.cf-tx{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px}.cf-txh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.cf-txh .k2-b{padding:7px 14px}.cf-txb{font-size:15px;line-height:1.65;color:var(--ink)}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1399,24 +1402,30 @@ V.syl=()=>{const [sec,si0,ci0]=V.syl.p;const S0=SYLB[sec]||SYL[0];const si=si0!=
  <div class="k2-r"><div class="k2-rt">${T2.map(([k,t])=>`<button type="button" class="${k===tab?'on':''}" data-act="k2Tab" data-v="${k}">${t}</button>`).join('')}</div>${tab==='exam'?ceBlock(S0.id,si,ci,cn):cfBlock(S0.id,si,ci,tab,cn)}
  <div class="k2-nav">${ci>0?`<a href="#syl/${S0.id}/${si}/${ci-1}">← ${esc(sub.c[ci-1][0])}</a>`:'<span></span>'}${ci<sub.c.length-1?`<a href="#syl/${S0.id}/${si}/${ci+1}">${esc(sub.c[ci+1][0])} →</a>`:''}</div></div></div></div>`};
 /* chapter files: anyone can preview/download; only the content uploader (checked by Supabase RLS) can upload/delete */
-const CF={},CFW={id:undefined,ok:false},CFK={concepts:'Concepts',pyqs:'PYQs',ans:'PYQs Answers'};
+const CFE={key:null,id:null,mode:'file'},CF={},CFW={id:undefined,ok:false},CFK={concepts:'Concepts',pyqs:'PYQs',ans:'PYQs Answers'};
 const cfKey=(s,si,ci,k)=>`${s}|${si}|${ci}|${k}`;
 const cfSize=b=>b==null?'':b<1024?b+' B':b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
 async function cfWho(){const id=ACCT?ACCT.id:null;if(CFW.id===id)return;CFW.id=id;CFW.ok=false;if(!id)return;try{const sbc=await GFAuth.client();const {data}=await sbc.rpc('is_content_uploader');CFW.ok=data===true;if(CFW.ok&&location.hash.startsWith('#syl/'))reRender()}catch(e){}}
 async function cfLoad(key,force){if(CF[key]&&!force&&CF[key]!=='err')return;CF[key]=CF[key]&&CF[key]!=='err'?CF[key]:'loading';const [s,si,ci,k]=key.split('|');
- try{const sbc=await GFAuth.client();const {data,error}=await sbc.from('chapter_files').select('id,title,path,mime,size,created_at').eq('sec',s).eq('si',+si).eq('ci',+ci).eq('kind',k).order('created_at',{ascending:true});if(error)throw error;
-  CF[key]=data.map(f=>({...f,url:sbc.storage.from('chapter-files').getPublicUrl(f.path).data.publicUrl}))}catch(e){CF[key]='err'}
+ try{const sbc=await GFAuth.client();const {data,error}=await sbc.from('chapter_files').select('id,title,path,body,mime,size,created_at').eq('sec',s).eq('si',+si).eq('ci',+ci).eq('kind',k).order('created_at',{ascending:true});if(error)throw error;
+  CF[key]=data.map(f=>({...f,url:f.path?sbc.storage.from('chapter-files').getPublicUrl(f.path).data.publicUrl:''}))}catch(e){CF[key]='err'}
  if(location.hash.startsWith('#syl/'))reRender()}
 function cfBlock(s,si,ci,k,cn){const key=cfKey(s,si,ci,k),L=CF[key];if(!L)setTimeout(()=>cfLoad(key),0);setTimeout(cfWho,0);
- const up=CFW.ok?`<section class="k2-card cf-up"><div class="k2-ch"><span class="k2-ty">Upload</span><span class="k2-sm">Only you can see this</span></div><h3>Add files to ${esc(CFK[k])}</h3><p class="k2-d">PDFs, images or any file up to 50 MB. Everyone can preview and download them.</p>
-  <div class="cf-f"><input type="file" id="cfFile" multiple><input type="text" id="cfTitle" maxlength="200" placeholder="Title (optional, uses the file name)"><button type="button" class="k2-b p" data-act="cfUp" data-v="${esc(key)}">Upload</button></div><div class="cf-msg" id="cfMsg"></div></section>`:'';
+ const ed=CFE.key===key?(CF[key]||[]).find(x=>x.id===CFE.id):null,tm=ed?'text':CFE.mode;
+ const up=CFW.ok?`<section class="k2-card cf-up"><div class="k2-ch"><span class="k2-ty">Add content</span><span class="k2-sm">Only you can see this</span></div><h3>Add to ${esc(CFK[k])}</h3>
+  <div class="cf-mode"><button type="button" class="${tm!=='text'?'on':''}" data-act="cfMode" data-v="file">Upload files</button><button type="button" class="${tm==='text'?'on':''}" data-act="cfMode" data-v="text">Write text</button></div>
+  ${tm==='text'?`<p class="k2-d">Write notes, questions or answers as text. Everyone can read them on this tab. Formatting: **bold**, \`code\`, lines starting with "- " for lists, and | a | b | for tables.</p>
+  <div class="cf-tf"><input type="text" id="cfTTitle" maxlength="200" placeholder="Title" value="${ed?esc(ed.title):''}"><textarea id="cfBody" rows="12" placeholder="Type or paste the text here">${ed?esc(ed.body||''):''}</textarea>
+  <div class="cf-f"><button type="button" class="k2-b p" data-act="cfTxt" data-v="${esc(key)}" data-id="${ed?esc(ed.id):''}">${ed?'Save changes':'Publish text'}</button>${ed?`<button type="button" class="k2-b" data-act="cfEditX">Cancel</button>`:''}</div></div>`
+  :`<p class="k2-d">PDFs, images or any file up to 50 MB. Everyone can preview and download them.</p>
+  <div class="cf-f"><input type="file" id="cfFile" multiple><input type="text" id="cfTitle" maxlength="200" placeholder="Title (optional, uses the file name)"><button type="button" class="k2-b p" data-act="cfUp" data-v="${esc(key)}">Upload</button></div>`}<div class="cf-msg" id="cfMsg"></div></section>`:'';
  let list;
  if(!L||L==='loading')list=`<p class="k2-d cf-e">Loading files…</p>`;
  else if(L==='err')list=`<p class="k2-d cf-e">Couldn't load files. <button type="button" class="k2-b" data-act="cfRe" data-v="${esc(key)}">Try again</button></p>`;
- else if(!L.length)list=`<p class="k2-d cf-e">No ${esc(CFK[k])} files uploaded for this chapter yet.</p>`;
- else list=`<div class="cf-l">${L.map(f=>{const ext=(f.path.split('.').pop()||'').toUpperCase().slice(0,4);return`<div class="cf-i"><span class="cf-ic">${esc(ext||'FILE')}</span><div class="cf-t"><b>${esc(f.title)}</b><small>${cfSize(f.size)}${f.size!=null?' · ':''}${new Date(f.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div>
+ else if(!L.length)list=`<p class="k2-d cf-e">Nothing added to ${esc(CFK[k])} for this chapter yet.</p>`;
+ else list=`<div class="cf-l">${L.map(f=>{if(!f.path)return`<article class="cf-tx"><div class="cf-txh"><div class="cf-t"><b>${esc(f.title)}</b><small>${new Date(f.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div>${CFW.ok?`<button type="button" class="k2-b" data-act="cfEdit" data-v="${esc(key)}" data-id="${esc(f.id)}">Edit</button><button type="button" class="k2-b cf-del" data-act="cfDel" data-v="${esc(key)}" data-id="${esc(f.id)}">Delete</button>`:''}</div><div class="out cf-txb">${md(f.body||'')}</div></article>`;const ext=(f.path.split('.').pop()||'').toUpperCase().slice(0,4);return`<div class="cf-i"><span class="cf-ic">${esc(ext||'FILE')}</span><div class="cf-t"><b>${esc(f.title)}</b><small>${cfSize(f.size)}${f.size!=null?' · ':''}${new Date(f.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div>
   <button type="button" class="k2-b" data-act="cfPrev" data-v="${esc(key)}" data-id="${esc(f.id)}">Preview</button><a class="k2-b p" href="${esc(f.url+(f.url.includes('?')?'&':'?')+'download='+encodeURIComponent(f.path.split('/').pop().replace(/^\d+-[a-z0-9]+-/,'')))}" download>Download</a>${CFW.ok?`<button type="button" class="k2-b cf-del" data-act="cfDel" data-v="${esc(key)}" data-id="${esc(f.id)}" aria-label="Delete ${esc(f.title)}">Delete</button>`:''}</div>`}).join('')}</div>`;
- return`<div class="cf"><h4 class="cf-h">${esc(CFK[k])} files</h4>${list}</div>${up}`}
+ return`<div class="cf"><h4 class="cf-h">${esc(CFK[k])}</h4>${list}</div>${up}`}
 function cfPreview(f){const x=document.createElement('div');x.className='cf-pv';const m=(f.mime||'').toLowerCase(),isPdf=m.includes('pdf')||/\.pdf$/i.test(f.path),isImg=m.startsWith('image/'),isVid=m.startsWith('video/');
  const body=isPdf?`<iframe src="${esc(f.url)}#view=FitH" title="${esc(f.title)}"></iframe>`:isImg?`<img src="${esc(f.url)}" alt="${esc(f.title)}">`:isVid?`<video src="${esc(f.url)}" controls></video>`:m.startsWith('text/')?`<iframe src="${esc(f.url)}" title="${esc(f.title)}"></iframe>`:`<p class="cf-np">Preview isn't available for this file type. Use Download to open it.</p>`;
  x.innerHTML=`<div class="cf-pw" role="dialog" aria-modal="true" aria-label="${esc(f.title)}"><div class="cf-ph"><b>${esc(f.title)}</b><a class="k2-b p" href="${esc(f.url+(f.url.includes('?')?'&':'?')+'download=')}" download>Download</a><button type="button" class="k2-b" data-x>Close</button></div><div class="cf-pb">${body}</div></div>`;
@@ -1430,8 +1439,12 @@ async function cfUpload(key){const inp=$('#cfFile'),msg=$('#cfMsg'),files=[...(i
   const title=(files.length===1&&t0?t0:f.name.replace(/\.[^.]+$/,'')).slice(0,200);
   const {error:e2}=await sbc.from('chapter_files').insert({sec:s,si:+si,ci:+ci,kind:k,title,path,mime:f.type||null,size:f.size});if(e2){await sbc.storage.from('chapter-files').remove([path]);msg.textContent=`Saving ${f.name} failed: ${e2.message}`;return}n++}
  toast(`${n} file${n>1?'s':''} uploaded`);await cfLoad(key,true)}
+async function cfSaveText(key,id){const msg=$('#cfMsg'),title=($('#cfTTitle').value||'').trim().slice(0,200),body=($('#cfBody').value||'').trim();if(!title){msg.textContent='Add a title.';return}if(!body){msg.textContent='Write some text first.';return}if(body.length>100000){msg.textContent='Text is too long (100,000 characters max).';return}
+ const [s,si,ci,k]=key.split('|');const sbc=await GFAuth.client();msg.textContent='Saving…';
+ const {error}=id?await sbc.from('chapter_files').update({title,body}).eq('id',id):await sbc.from('chapter_files').insert({sec:s,si:+si,ci:+ci,kind:k,title,body,mime:'text/markdown',size:body.length});
+ if(error){msg.textContent='Saving failed: '+error.message;return}CFE.key=null;CFE.id=null;toast(id?'Changes saved':'Text published');await cfLoad(key,true)}
 async function cfDelete(key,id){const f=(CF[key]||[]).find(x=>x.id===id);if(!f||!confirm(`Delete "${f.title}"? Everyone will lose access to it.`))return;const sbc=await GFAuth.client();
- const {error}=await sbc.from('chapter_files').delete().eq('id',id);if(error){toast('Delete failed: '+error.message);return}await sbc.storage.from('chapter-files').remove([f.path]);toast('File deleted');await cfLoad(key,true)}
+ const {error}=await sbc.from('chapter_files').delete().eq('id',id);if(error){toast('Delete failed: '+error.message);return}if(f.path)await sbc.storage.from('chapter-files').remove([f.path]);toast('Deleted');await cfLoad(key,true)}
 /* chapter PYQ exams: questions in public.chapter_exams (read by all, written only by the content uploader) run in the PYQ-paper exam window */
 const CE={};
 function ceTid(key){const [s,si,ci]=key.split('|');const S0=SYLB[s];const sub=S0&&S0.s[+si];const ch=sub&&sub.c[+ci];return ch?bestTop(sub.a,ch[0]):null}
@@ -1884,6 +1897,10 @@ document.addEventListener('click',async e=>{if(!e.target.closest('.menu,.prof,#b
  case 'planAll':V.plan.all=!V.plan.all;reRender();break;
  case 'hrs':{const s=$('#hSub').value;const d=today();const h=S.hours[d]||(S.hours[d]={});h[s]=Math.max(0,Math.round(((h[s]||0)+ +el.dataset.v)*2)/2);save('hours');reRender();break}
  case 'cfUp':el.disabled=true;try{await cfUpload(el.dataset.v)}catch(err){const m=$('#cfMsg');if(m)m.textContent='Upload failed: '+(err.message||err)}finally{el.disabled=false}break;
+ case 'cfMode':CFE.mode=el.dataset.v;CFE.key=null;CFE.id=null;reRender();break;
+ case 'cfTxt':el.disabled=true;try{await cfSaveText(el.dataset.v,el.dataset.id||null)}catch(err){const m=$('#cfMsg');if(m)m.textContent='Saving failed: '+(err.message||err)}finally{el.disabled=false}break;
+ case 'cfEdit':CFE.key=el.dataset.v;CFE.id=el.dataset.id;CFE.mode='text';reRender();setTimeout(()=>{const t=$('#cfTTitle');if(t){t.scrollIntoView({block:'center'});t.focus()}},0);break;
+ case 'cfEditX':CFE.key=null;CFE.id=null;reRender();break;
  case 'cfRe':CF[el.dataset.v]=null;cfLoad(el.dataset.v);reRender();break;
  case 'cfPrev':{const f=(CF[el.dataset.v]||[]).find(x=>x.id===el.dataset.id);if(f)cfPreview(f);break}
  case 'cfDel':cfDelete(el.dataset.v,el.dataset.id);break;
