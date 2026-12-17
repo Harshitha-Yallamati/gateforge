@@ -841,6 +841,17 @@ button.scard{text-align:left;font:inherit;cursor:pointer;min-height:0;width:100%
 .cf-pw{width:min(1100px,100%);height:min(92vh,100%);background:var(--panel);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
 .cf-ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.cf-ph b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .cf-pb{flex:1;min-height:0;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 4%,transparent)}.cf-pb iframe,.cf-pb video{width:100%;height:100%;border:0}.cf-pb img{max-width:100%;max-height:100%;object-fit:contain}.cf-np{color:var(--mute);padding:30px;text-align:center}
+/* chapter PYQ exam */
+.ce-c{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;margin-bottom:16px}
+.ce-h{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--pk) 10%,transparent),transparent)}
+.ce-h h3{margin:6px 0 4px;font:600 18px Inter,sans-serif;color:var(--ink)}.ce-h .k2-d{margin:0}
+.ce-h .k2-b svg,.ce-f svg{width:16px;height:16px;fill:none;stroke:currentColor;margin-right:6px;vertical-align:-3px}
+.ce-f{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}.ce-f b{color:var(--ink)}
+.ce-an{margin-left:auto;background:none;border:0;color:var(--pk);font:600 14px Inter,sans-serif;cursor:pointer;padding:0;min-height:0}
+.ce-r{margin:0;padding:12px 20px 16px 38px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;line-height:1.7}
+.qh pre{background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:8px 0;white-space:pre}
+.qh code{font-family:ui-monospace,Consolas,monospace}
+.qh table.ce-t{width:auto!important;min-width:0;border-collapse:collapse;margin:6px 8px 6px 0;display:inline-table;font-size:13.5px}.qh .ce-t th,.qh .ce-t td{border:1px solid var(--line);padding:3px 10px;text-align:center}
 .side{overflow-x:hidden}#nav a span,#nav summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h2top .dt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
 .h2top .dt svg{width:22px;height:22px;stroke:var(--pkt);fill:none;stroke-width:1.8}
@@ -1382,10 +1393,10 @@ V.syl=()=>{const [sec,si0,ci0]=V.syl.p;const S0=SYLB[sec]||SYL[0];const si=si0!=
   <div class="k2-g">${S0.s.map((x,i)=>{const p=sylPct(S0.id,i);return`<a class="k2-s" href="#syl/${S0.id}/${i}"><span class="k2-av">${ab(x.n)}</span><span class="k2-sn">${esc(nm(x.n))}</span><span class="k2-pc"><small>${p} %</small><i><b style="width:${p}%"></b></i></span>${chv}</a>`}).join('')}</div></div>`}
  if(ci==null){return`<div class="k2">${crumb([nm(sub.n),''])}<div class="k2-tabs"><span class="on">Chapters</span><small>${esc(sub.n)} · ${sub.c.length} chapters · ${sylPct(S0.id,si)}% done</small></div>
   <div class="k2-g">${sub.c.map((c,k)=>{const subs=c.length-1;const sd=c.slice(1).filter((_,j)=>sylDone(S0.id,si,k,j)).length;const d=sylDone(S0.id,si,k);return`<a class="k2-c${d?' dn':''}" href="#syl/${S0.id}/${si}/${k}"><span class="k2-chip">CH - ${pad(k+1)}</span><span class="k2-ct">CH ${pad(k+1)} : ${esc(c[0])}</span>${chv}<span class="k2-meta">${subs?`Subtopics: <b>${sd}/${subs}</b> • `:''}Status: <b>${d?'Done':'Not done'}</b></span></a>`}).join('')}</div></div>`}
- const ch=sub.c[ci],cn=ch[0],subs=ch.slice(1),cd=sylDone(S0.id,si,ci),tid=bestTop(sub.a,cn),tab=['concepts','pyqs','ans'].includes(V.syl.tab)?V.syl.tab:'concepts',sd=subs.filter((_,k)=>sylDone(S0.id,si,ci,k)).length;
- const T2=[['concepts','Concepts'],['pyqs','PYQs'],['ans','PYQs Answers']];
+ const ch=sub.c[ci],cn=ch[0],subs=ch.slice(1),cd=sylDone(S0.id,si,ci),tid=bestTop(sub.a,cn),tab=['concepts','pyqs','ans','exam'].includes(V.syl.tab)?V.syl.tab:'concepts',sd=subs.filter((_,k)=>sylDone(S0.id,si,ci,k)).length;
+ const T2=[['concepts','Concepts'],['pyqs','PYQs'],['ans','PYQs Answers'],['exam','PYQ Exam Mode']];
  return`<div class="k2">${crumb([nm(sub.n),`#syl/${S0.id}/${si}`],[cn,''])}<div class="k2-two"><aside class="k2-l"><h4>All Chapters</h4>${sub.c.map((c,k)=>`<a class="k2-li${k===ci?' on':''}${sylDone(S0.id,si,k)?' dn':''}" href="#syl/${S0.id}/${si}/${k}"><span class="k2-chip">CH - ${pad(k+1)}</span><span>CH ${pad(k+1)} : ${esc(c[0])}</span></a>`).join('')}</aside>
- <div class="k2-r"><div class="k2-rt">${T2.map(([k,t])=>`<button type="button" class="${k===tab?'on':''}" data-act="k2Tab" data-v="${k}">${t}</button>`).join('')}</div>${cfBlock(S0.id,si,ci,tab,cn)}
+ <div class="k2-r"><div class="k2-rt">${T2.map(([k,t])=>`<button type="button" class="${k===tab?'on':''}" data-act="k2Tab" data-v="${k}">${t}</button>`).join('')}</div>${tab==='exam'?ceBlock(S0.id,si,ci,cn):cfBlock(S0.id,si,ci,tab,cn)}
  <div class="k2-nav">${ci>0?`<a href="#syl/${S0.id}/${si}/${ci-1}">← ${esc(sub.c[ci-1][0])}</a>`:'<span></span>'}${ci<sub.c.length-1?`<a href="#syl/${S0.id}/${si}/${ci+1}">${esc(sub.c[ci+1][0])} →</a>`:''}</div></div></div></div>`};
 /* chapter files: anyone can preview/download; only the content uploader (checked by Supabase RLS) can upload/delete */
 const CF={},CFW={id:undefined,ok:false},CFK={concepts:'Concepts',pyqs:'PYQs',ans:'PYQs Answers'};
@@ -1421,6 +1432,25 @@ async function cfUpload(key){const inp=$('#cfFile'),msg=$('#cfMsg'),files=[...(i
  toast(`${n} file${n>1?'s':''} uploaded`);await cfLoad(key,true)}
 async function cfDelete(key,id){const f=(CF[key]||[]).find(x=>x.id===id);if(!f||!confirm(`Delete "${f.title}"? Everyone will lose access to it.`))return;const sbc=await GFAuth.client();
  const {error}=await sbc.from('chapter_files').delete().eq('id',id);if(error){toast('Delete failed: '+error.message);return}await sbc.storage.from('chapter-files').remove([f.path]);toast('File deleted');await cfLoad(key,true)}
+/* chapter PYQ exams: questions in public.chapter_exams (read by all, written only by the content uploader) run in the PYQ-paper exam window */
+const CE={};
+function ceTid(key){const [s,si,ci]=key.split('|');const S0=SYLB[s];const sub=S0&&S0.s[+si];const ch=sub&&sub.c[+ci];return ch?bestTop(sub.a,ch[0]):null}
+function ceLoad(key){if(CE[key]&&CE[key].p)return CE[key].p;const o=CE[key]={st:'loading'};const [s,si,ci]=key.split('|');
+ o.p=(async()=>{try{const sbc=await GFAuth.client();const {data,error}=await sbc.from('chapter_exams').select('title,qs').eq('sec',s).eq('si',+si).eq('ci',+ci).maybeSingle();if(error)throw error;
+  if(!data||!Array.isArray(data.qs)||!data.qs.length){o.st='none'}else{const tid=ceTid(key),sj=TB[tid]&&SB[TB[tid].s]?TB[tid].s:Object.keys(SB)[0];
+   o.title=data.title||'';o.ids=data.qs.map((x,k)=>{const id=`ce_${s}_${si}_${ci}_q${x.qn||k+1}`;OFFQ[id]={id,src:'v',ce:1,pid:'ce:'+key,y:x.y||'',qn:x.qn||k+1,s:sj,tp:tid,ty:x.ty||'MCQ',m:+x.m||1,d:'',q:x.text||'',h:x.h||'',o:x.ty==='NAT'?null:(x.o||[]),a:x.a,ar:x.ar||null,sol:x.sol||''};return id});o.st='ok'}}
+ catch(e){o.st='err';o.p=null}if(location.hash.startsWith('#syl/'))reRender()})();return o.p}
+function ceStart(key){const o=CE[key];if(!o||o.st!=='ok')return;const qs=o.ids.map(qById);const mk=qs.reduce((a,q)=>a+q.m,0);const dur=Math.max(5*60,Math.round(180*60*mk/100));
+ M={name:o.title||'Chapter PYQ exam',pid:'ce:'+key,back:'syl',hash:location.hash,ids:o.ids.slice(),i:0,resp:{},mark:{},vis:{0:1},t:{},dur,end:Date.now()+dur*1000,start:Date.now(),lastT:Date.now()};openExam()}
+function ceBlock(s,si,ci,cn){const key=`${s}|${si}|${ci}`,o=CE[key];if(!o)setTimeout(()=>ceLoad(key),0);
+ if(!o||o.st==='loading')return`<p class="k2-d cf-e">Loading the exam…</p>`;
+ if(o.st==='err')return`<p class="k2-d cf-e">Couldn't load the exam. <button type="button" class="k2-b" data-act="ceRe" data-v="${esc(key)}">Try again</button></p>`;
+ if(o.st==='none')return`<p class="k2-d cf-e">No PYQ exam for this chapter yet.</p>`;
+ const qs=o.ids.map(qById),mk=qs.reduce((a,q)=>a+q.m,0),dur=Math.max(5*60,Math.round(180*60*mk/100)),att=attemptsOf('ce:'+key),best=att.length?Math.max(...att.map(([m])=>m.score)):null,last=att.length?att[att.length-1]:null;
+ const yrs=[...new Set(qs.map(q=>q.y).filter(Boolean))].sort();
+ return`${resBlock('syl')}<section class="ce-c"><div class="ce-h"><div><span class="k2-ty pyq">PYQ Exam</span><h3>${esc(o.title||cn)}</h3><p class="k2-d">${qs.length} question${qs.length>1?'s':''} · ${mk} marks · ${Math.round(dur/60)} min${yrs.length?` · GATE ${yrs.join(', ')}`:''}</p></div><button type="button" class="k2-b p" data-act="ceStart" data-v="${esc(key)}">${ic('edit')} Start Exam</button></div>
+ <div class="ce-f"><span>${ic('trend')} Attempts: <b>${att.length}</b></span><span>Best: <b>${best==null?'—':best.toFixed(2)+' / '+mk}</b></span>${last?`<button type="button" class="ce-an" data-act="ceRes" data-v="${last[1]}">Analysis →</button>`:'<span class="mute">Analysis after your first attempt</span>'}</div>
+ <ul class="ce-r">${['Same exam window as PYQ Papers: palette, mark for review, timer.','MCQ: −1/3 for 1 mark, −2/3 for 2 marks. NAT: no negative marking.','After you submit, see your answer, the correct answer and the full solution for every question.'].map(t=>`<li>${t}</li>`).join('')}</ul></section>`}
 V.syl.p=['cs'];V.syl.o={};V.syl.after=()=>{};
 V.learn=()=>{const s=V.learn.s||'em';const sub=SB[s];const ts=topicStats();
  return`<div class="row" style="margin-bottom:14px"><label style="flex:1;max-width:420px">Subject<select id="lSub">${subjOpts(s)}</select></label></div>
@@ -1521,8 +1551,8 @@ let showRes=null;
 const IITMY=[2019,2011,2003];const PYEARS=[];for(let y=2026;y>=2008;y--)PYEARS.push(y);
 function submitMock(auto){if(!M)return;tick();clearInterval(mTick);const used=Math.round((Math.min(Date.now(),M.end)-M.start)/1000);let score=0,max=0,neg=0,cor=0,wr=0;const bs={};const rows=[];
  for(const id of M.ids){const q=qById(id);if(!q)continue;max+=q.m;const b=bs[q.s]||(bs[q.s]={got:0,max:0,c:0,w:0,u:0});b.max+=q.m;const r=M.resp[id];const ok=check(q,r);let g=0;if(ok===true){g=q.m;cor++;b.c++}else if(ok===false){wr++;b.w++;if(q.ty==='MCQ'){g=-q.m/3;neg+=q.m/3}}else b.u++;score+=g;b.got+=g;rows.push({id,ok,t:Math.round(M.t[id]||0),g,r:r==null?null:r});if(ok!=null)record(q,ok,Math.round(M.t[id]||0),'m')}
- const back=M.back||'mock';S.mocks.push({date:today(),name:M.name,pid:M.pid||null,score,max,neg,cor,wr,un:rows.length-cor-wr,used,bs,auto:!!auto,rows});save('mocks');LS.del('gf_live');M=null;$('#exam').classList.remove('open');$('#calc').classList.remove('open');document.body.style.overflow='';
- showRes={v:back,i:S.mocks.length-1};if(S.mocks[S.mocks.length-1].pid)PSEL[back]=S.mocks[S.mocks.length-1].pid;SCROLLRES=1;if(location.hash!=='#'+back)location.hash='#'+back;else render()}
+ const back=M.back||'mock',bh=M.hash||'#'+back;S.mocks.push({date:today(),name:M.name,pid:M.pid||null,score,max,neg,cor,wr,un:rows.length-cor-wr,used,bs,auto:!!auto,rows});save('mocks');LS.del('gf_live');M=null;$('#exam').classList.remove('open');$('#calc').classList.remove('open');document.body.style.overflow='';
+ showRes={v:back,i:S.mocks.length-1};if(S.mocks[S.mocks.length-1].pid)PSEL[back]=S.mocks[S.mocks.length-1].pid;SCROLLRES=1;if(location.hash!==bh)location.hash=bh;else render()}
 let SCROLLRES=0;const PSEL={};
 function resBlock(v){return showRes&&showRes.v===v?resultHtml(showRes.i):''}
 function attBlock(v){const pid=PSEL[v];let h='';if(pid){const att=attemptsOf(pid);const P=paperInfo(pid);if(P&&att.length){const cur=showRes&&showRes.v===v?showRes.i:-1;
@@ -1857,6 +1887,9 @@ document.addEventListener('click',async e=>{if(!e.target.closest('.menu,.prof,#b
  case 'cfRe':CF[el.dataset.v]=null;cfLoad(el.dataset.v);reRender();break;
  case 'cfPrev':{const f=(CF[el.dataset.v]||[]).find(x=>x.id===el.dataset.id);if(f)cfPreview(f);break}
  case 'cfDel':cfDelete(el.dataset.v,el.dataset.id);break;
+ case 'ceStart':ceStart(el.dataset.v);break;
+ case 'ceRe':delete CE[el.dataset.v];ceLoad(el.dataset.v);reRender();break;
+ case 'ceRes':showRes={v:'syl',i:+el.dataset.v};SCROLLRES=1;reRender();break;
  case 'goTp':TPQ.s=TB[id].s;TPQ.tp=id;TPQ.page=0;TPQ.d='';TPQ.y='';if(location.hash!=='#topicpyq'){location.hash='#topicpyq';e.preventDefault()}else{e.preventDefault();render()}break;
  case 'tpSub':TPQ.s=id;TPQ.tp='';TPQ.page=0;render();break;
  case 'tpBack':e.preventDefault();TPQ.tp='';render();break;
@@ -1885,7 +1918,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('.menu,.prof,#b
  case 'doImport':doImport();break;
  case 'iitmAI':iitmAI();break;
  case 'startFull':startMock('full');break;case 'startSec':startMock('sec');break;
- case 'resume':try{M=JSON.parse(LS.get('gf_live'));if(M.pid&&M.pid[0]==='o')await loadOff(M.pid);const pausedFor=Date.now()-M.lastT;M.end+=pausedFor;M.lastT=Date.now();openExam()}catch(err){LS.del('gf_live')}break;
+ case 'resume':try{M=JSON.parse(LS.get('gf_live'));if(M.pid&&M.pid[0]==='o')await loadOff(M.pid);if(M.pid&&M.pid.startsWith('ce:'))await ceLoad(M.pid.slice(3));const pausedFor=Date.now()-M.lastT;M.end+=pausedFor;M.lastT=Date.now();openExam()}catch(err){LS.del('gf_live')}break;
  case 'discard':LS.del('gf_live');reRender();break;
  case 'eGo':grab();go(+el.dataset.v);break;
  case 'eSave':grab();M.mark[M.ids[M.i]]=false;go(M.i+1);break;
