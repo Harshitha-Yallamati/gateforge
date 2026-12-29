@@ -1620,7 +1620,7 @@ function solHtml0(q){
   const t=DBSOL[q.id]||S.sols[q.id];
   if(t)return`<h4>Solution <span class="mute">(written by Claude from the paper and the official key${DBSOL[q.id]?', saved in the question database':''})</span></h4><div class="out">${md(t)}</div>`;
   return`<h4>Solution</h4><div class="out" id="sol_${q.id}"></div><div class="row"><button class="sm pri" data-act="explain" data-id="${q.id}">Get the solution</button>${q.go?`<a class="btn sm" href="${esc(q.go)}" target="_blank" rel="noopener">Discussed solution on GATE Overflow</a>`:''}</div><p class="mute" style="font-size:13px">Claude solves it from the paper and the ${q.go?'answer key':'official key'}, and it is saved for next time.</p>`}
- return`<h4>Solution${q.solAI||S.sols[q.id]?' <span class="mute">(explanation written by Claude)</span>':''}</h4>${q.sol?`<div style="white-space:pre-wrap">${esc(q.sol)}</div>`:S.sols[q.id]?`<div class="out">${md(S.sols[q.id])}</div>`:`<div class="out" id="sol_${q.id}"></div><button class="sm pri" data-act="explain" data-id="${q.id}">Explain this question with Claude</button>`}`}
+ return`<h4>Solution${q.solPDF?' <span class="mute">(extracted from uploaded PDF)</span>':q.solAI||S.sols[q.id]?' <span class="mute">(explanation written by Claude)</span>':''}</h4>${q.sol?`<div style="white-space:pre-wrap">${esc(q.sol)}</div>`:S.sols[q.id]?`<div class="out">${md(S.sols[q.id])}</div>`:`<div class="out" id="sol_${q.id}"></div><button class="sm pri" data-act="explain" data-id="${q.id}">Explain this question with Claude</button>`}`}
 
 /* paper metadata, for official and imported papers */
 function paperInfo(pid){const o=OFFIDX.find(p=>p.pid===pid);
@@ -1695,27 +1695,37 @@ function paperGrid(years,back){const g=papersOf(years);return`<div class="pgrid"
 
 function startPaper(p,back){const qs=(S['p_'+p]||[]).slice().sort((a,b)=>(a.qn||0)-(b.qn||0));if(!qs.length){toast('This paper has no questions');return}const dur=qs.length>=55?180*60:Math.max(15*60,Math.round(180*60*qs.length/65));M={name:pLabel(p),pid:p,back:back||'papers',ids:qs.map(q=>q.id),i:0,resp:{},mark:{},vis:{0:1},t:{},dur,end:Date.now()+dur*1000,start:Date.now(),lastT:Date.now()};openExam()}
 function importer(){const P=IMP.parsed;return`<div class="card" style="margin-top:14px;background:var(--soft)"><div class="row between"><h3>Add a past paper</h3><button class="sm" data-act="impClose">Close</button></div>
- <div>${hubLinks(+IMP.y,IMP.set||'')}</div><p class="mute">Download the paper and key above, then upload them below. Review extracted questions against the originals before saving. Use the official GATE CS question paper and its official answer key. Upload the PDFs, or open them, select all, copy and paste the text. Claude reads the paper, takes answers from the key and writes an explanation for each question. Questions with diagrams are flagged so you can look at the figure in the PDF.</p>
+ <div>${hubLinks(+IMP.y,IMP.set||'')}</div><p class="mute">Download the paper and key above, then upload them below. Review extracted questions against the originals before saving. Use the official GATE CS question paper and its official answer key. Upload the PDFs, or open them, select all, copy and paste the text. The importer reads the paper and answer key. Choose whether to extract existing solutions, generate new ones with AI, or import answers only. Questions with diagrams are flagged so you can look at the figure in the PDF.</p>
  <div class="filters"><label>Year<input id="iY" type="number" min="1991" max="2026" value="${esc(IMP.y)}" placeholder="2019"></label><label>Set (only if the year had several)<input id="iSet" value="${esc(IMP.set||'')}" placeholder="e.g. 1" maxlength="4"></label></div>
  <div class="grid"><div><label>Question paper PDF<input id="iQF" type="file" accept="application/pdf"></label><label style="margin-top:8px">or paste the question paper text<textarea id="iQT" style="min-height:120px"></textarea></label></div>
- <div><label>Answer key PDF<input id="iKF" type="file" accept="application/pdf"></label><label style="margin-top:8px">or paste the answer key text<textarea id="iKT" style="min-height:120px"></textarea></label></div></div>
- <label style="flex-direction:row;display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--ink)"><input type="checkbox" id="iSol" style="width:20px;height:20px;min-height:0;accent-color:var(--pk)">Write a step-by-step solution for every question (takes a few minutes)</label>
+ <div><label>Answer key / solutions PDF<input id="iKF" type="file" accept="application/pdf"></label><label style="margin-top:8px">or paste the answer key text<textarea id="iKT" style="min-height:120px"></textarea></label></div></div>
+ <label style="margin-top:10px">Solution source<select id="iSol"><option value="pdf">Use existing solutions from the uploaded answer PDF</option><option value="ai">Generate step-by-step solutions with AI</option><option value="none">Answer key only (no solutions)</option></select></label>
  <div class="row" style="margin-top:10px"><button class="pri" data-act="impRun">Read the paper</button><span class="mute" id="impProg"></span></div>
  <div id="impPrev">${P?previewHtml():''}</div></div>`}
 function previewHtml(){const P=IMP.parsed;const miss=P.qs.filter(q=>q.a==null&&!q.mta).length;return`<h3 style="margin-top:16px">Check before saving: ${P.qs.length} questions found</h3><p class="mute">${miss?`${miss} question${miss>1?'s have':' has'} no answer and will be left out. `:''}${P.qs.filter(q=>q.fig).length} flagged with a figure. A full paper has 65 questions; if some are missing, paste that part of the paper again later as another import of the same year to replace this one.</p>
- <div class="prev scroll"><table><thead><tr><th class="n">Q</th><th>Type</th><th class="n">Marks</th><th>Subject</th><th>Answer</th><th>Question</th></tr></thead><tbody>${P.qs.map(q=>`<tr><td class="n">${q.qn}</td><td>${q.ty}</td><td class="n">${q.m}</td><td>${esc(SB[q.s].n)}</td><td>${q.a==null&&!q.mta?'<span class="bad">missing</span>':esc(keyTxt(q))}${q.keyAI?' <span class="tag w">Claude</span>':''}</td><td>${esc(q.q.slice(0,90))}${q.q.length>90?'…':''}${q.fig?' <span class="tag w">figure</span>':''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="prev scroll"><table><thead><tr><th class="n">Q</th><th>Type</th><th class="n">Marks</th><th>Subject</th><th>Answer</th><th>Question</th><th>Solution</th></tr></thead><tbody>${P.qs.map(q=>`<tr><td class="n">${q.qn}</td><td>${q.ty}</td><td class="n">${q.m}</td><td>${esc(SB[q.s].n)}</td><td>${q.a==null&&!q.mta?'<span class="bad">missing</span>':esc(keyTxt(q))}${q.keyAI?' <span class="tag w">Claude</span>':''}</td><td>${esc(q.q.slice(0,90))}${q.q.length>90?'…':''}${q.fig?' <span class="tag w">figure</span>':''}</td><td>${q.sol?`<details><summary>${q.solPDF?'From PDF':'AI-generated'}</summary><div style="white-space:pre-wrap">${esc(q.sol)}</div></details>`:'Not available'}</td></tr>`).join('')}</tbody></table></div>
  <div class="row" style="margin-top:10px"><button class="pri" data-act="impSave">Save ${esc(pLabelOf(P.y,P.set))} as an imported paper</button></div>`}
 const pLabelOf=(y,set)=>`GATE CS ${y}${set?' set '+set:''}`;
 let pdfLib=null;
 async function pdfText(file){if(!pdfLib){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
  const doc=await pdfLib.getDocument({data:await file.arrayBuffer()}).promise;let out='';for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const c=await pg.getTextContent();let line='',lastY=null;for(const it of c.items){const y=it.transform[5];if(lastY!==null&&Math.abs(y-lastY)>2){out+=line+'\n';line=''}line+=it.str+(it.hasEOL?'':' ');lastY=y}out+=line+'\n\n'}return out}
 function keyVal(q,v){if(v==null)return{};v=String(v).trim().toUpperCase();if(!v)return{};if(/MTA|MARKS TO ALL/.test(v))return{mta:true};if(q.ty==='NAT'){const m=v.match(/(-?\d*\.?\d+)\s*(?:TO|:|,|\.\.)\s*(-?\d*\.?\d+)/);if(m){const a=+m[1],b=+m[2];return{a:[Math.min(a,b),Math.max(a,b)]}}const n=parseFloat(v);return isNaN(n)?{}:{a:[n,n]}}const L=[...new Set(v.replace(/[^A-D]/g,''))].map(c=>c.charCodeAt(0)-65).filter(i=>q.o&&i<q.o.length).sort();if(!L.length)return{};return{a:q.ty==='MCQ'?(L.length>1?L:L[0]):L}}
-async function impRun(btn){const s=await ai();const prog=$('#impProg');const say=t=>{prog.textContent=t};if(!s){say('Claude is not available in this view. Sign in to use Claude.');return}
- const y=+$('#iY').value;const set=($('#iSet').value||'').replace(/[^0-9A-Za-z]/g,'').slice(0,4);if(!(y>=1991&&y<=2026)){say('Enter the paper year first.');return}
- let qt=$('#iQT').value,kt=$('#iKT').value;
- try{const f=$('#iQF').files[0];if(f){say('Reading the question paper PDF…');qt=await pdfText(f)}const k=$('#iKF').files[0];if(k){say('Reading the answer key PDF…');kt=await pdfText(k)}}catch(e){say('Could not read that PDF here. Open it, copy all the text and paste it instead.');return}
- if(qt.trim().length<200){say('Upload the question paper PDF or paste its text.');return}
- btn.disabled=true;IMP.y=String(y);
+async function impRun(btn){
+ const prog=$('#impProg');const say=t=>{const el=$('#impProg');if(el)el.textContent=t};
+ // Capture files and settings synchronously, before AI initialization or any rerender.
+ const y=+$('#iY').value,set=($('#iSet').value||'').replace(/[^0-9A-Za-z]/g,'').slice(0,4),mode=$('#iSol').value;
+ const f=$('#iQF').files[0],k=$('#iKF').files[0];let qt=$('#iQT').value,kt=$('#iKT').value;
+ if(!(y>=1991&&y<=2026)){say('Enter the paper year first.');return}
+ if(!f&&!qt.trim()){say('Select a question paper PDF or paste its text.');return}
+ if(!k&&!kt.trim()){say('Select an answer key / solutions PDF or paste its text.');return}
+ if(IMP.busy)return;IMP.busy=true;btn.disabled=true;IMP.parsed=null;
+ try{
+ if(f&&!qt.trim()){say('Reading '+f.name+'…');qt=await pdfText(f)}
+ if(k&&!kt.trim()){say('Reading '+k.name+'…');kt=await pdfText(k)}
+ if(qt.trim().length<200){say(f?'PDF selected, but too little selectable text was extracted. It may be scanned; use OCR or paste the question text.':'Question text is too short.');return}
+ if(!kt.trim()){say('Answer PDF selected, but no selectable text was extracted. Use OCR or paste the answer text.');return}
+ say('Connecting to AI for question extraction…');const s=await ai();if(!s){say('AI extraction is unavailable. Check the site AI configuration.');return}
+ IMP.y=String(y);
  const chunks=[];const L=7000,O=1500;for(let i=0;;i+=L-O){chunks.push(qt.slice(i,i+L));if(i+L>=qt.length)break}
  const topics=TOP.map(t=>t.id+' = '+t.n).join('\n');const found={};
  for(let c=0;c<chunks.length;c++){say(`Reading questions: part ${c+1} of ${chunks.length}…`);
@@ -1726,13 +1736,23 @@ Type: before 2014 every question is MCQ; MSQ exists from 2021. Topic ids:\n${top
   catch(e){if(e&&e.code==='rate_limited'){say('Claude is rate-limited right now. Wait a minute and press Read the paper again.');btn.disabled=false;return}if(e&&e.code==='not_granted'){say('Claude access was not granted.');btn.disabled=false;return}}}
  const qs=Object.values(found).sort((a,b)=>a.qn-b.qn);if(!qs.length){say('No questions could be read. Try pasting the text instead of the PDF.');btn.disabled=false;return}
  if(kt.trim()){say('Reading the answer key…');try{const key=await s.json(`This is the official GATE CS ${y}${set?' set '+set:''} answer key text, extracted from a PDF. Return ONLY a JSON object mapping each question number (as in the paper, continuing the numbering after General Aptitude Q1-Q10 if the technical section restarts at 1) to its key: MCQ/MSQ as letters like "B" or "A;C"; NAT as "low:high" or a single number; "MTA" if marks are given to all. Question types for reference: ${qs.map(q=>q.qn+':'+q.ty).join(', ')}.\n\nKEY TEXT:\n${kt.slice(0,30000)}`,{modelTier:'default'});for(const q of qs){const kv=keyVal(q,key&&key[q.qn]);Object.assign(q,kv)}}catch(e){say('Could not read the answer key; Missing answers will not be scored.')}}
- const want=$('#iSol')&&$('#iSol').checked;const todo=qs.filter(q=>want&& (q.a!=null||q.mta));
+ if(mode==='pdf'){
+ const size=10000,overlap=2000;
+ for(let pos=0;pos<kt.length;pos+=size-overlap){
+ say('Extracting existing PDF solutions… '+Math.min(100,Math.round((pos+size)/kt.length*100))+'%');
+ const out=await s.json(`Extract ONLY existing worked solutions explicitly printed in this excerpt of GATE CS ${y} ${set?'set '+set:''}. Do not solve, infer, expand or invent anything. Skip incomplete solutions and ambiguous question numbers or sessions. Return JSON array of {"qn":integer,"solution":string}. Preserve wording and math as closely as possible. Answer letters alone are not worked solutions. Question numbering must match the paper (GA 1–10, technical starts at 11 if restarted). Reference questions: ${JSON.stringify(qs.map(q=>({qn:q.qn,question:q.q.slice(0,140)})))}.\nPDF EXCERPT:\n${kt.slice(pos,pos+size)}`,{modelTier:'default'});
+ for(const r of Array.isArray(out)?out:[]){const q=qs.find(q=>q.qn===+r.qn);if(q&&typeof r.solution==='string'&&r.solution.trim()&&(!q.sol||r.solution.length>q.sol.length)){q.sol=r.solution.trim();q.solPDF=true;q.solAI=false}}
+ if(pos+size>=kt.length)break;
+ }
+ }
+ const todo=qs.filter(q=>mode==='ai'&&(q.a!=null||q.mta));
  for(let i=0;i<todo.length;i+=6){const part=todo.slice(i,i+6);say(`Writing solutions: questions ${part[0].qn}–${part[part.length-1].qn} (${Math.min(i+6,todo.length)} of ${todo.length})…`);
   try{const out=await s.json(`You are solving GATE CS ${y} questions for a student's review. For each question write a clear step-by-step solution of at most 150 words (plain text, $...$ for maths). When an official answer is given, your solution must reach that answer; when it is null, solve the question carefully and give your answer. Return ONLY a JSON array of {"qn":integer,"solution":string,"answer":string} where answer is letters like "B" or "A;C" for MCQ/MSQ, or a number for NAT.\n\n${JSON.stringify(part.map(q=>({qn:q.qn,type:q.ty,question:q.q,options:q.o,official_answer:q.mta?'marks to all':q.a==null?null:keyTxt(q)})))}`,{modelTier:'complex'});
    for(const r of Array.isArray(out)?out:[]){const q=part.find(x=>x.qn===parseInt(r.qn));if(!q)continue;if(r.solution){q.sol=String(r.solution);q.solAI=true}if(q.a==null&&!q.mta){const kv=keyVal(q,r.answer);if(kv.a!=null){q.a=kv.a;q.keyAI=true}}}}
   catch(e){if(e&&e.code==='rate_limited'){say('Rate-limited while writing solutions; saving what is ready. You can re-import later for the rest.');break}}}
- IMP.parsed={y,set,qs};btn.disabled=false;say('Done. Check the list below, then save.');$('#impPrev').innerHTML=previewHtml();math($('#impPrev'))}
-function impSave(){const P=IMP.parsed;if(!P)return;const pid=`y${P.y}${P.set?'s'+P.set:''}`;const qs=P.qs.filter(q=>q.a!=null||q.mta).map(q=>({id:pid+'q'+q.qn,src:q.keyAI?'a':'v',y:P.y,set:P.set||'',qn:q.qn,s:q.s,tp:q.tp,ty:q.ty,m:q.m,d:q.d,q:q.q,o:q.o,a:q.a==null?null:q.a,mta:!!q.mta,fig:q.fig,sol:q.sol||'',solAI:!!q.solAI,keyAI:!!q.keyAI,ref:`GATE CS ${P.y}${P.set?' set '+P.set:''} Q${q.qn}`}));
+ IMP.parsed={y,set,qs};say('Done. '+qs.filter(q=>q.sol).length+' solutions found. Check the list below, then save.');const prev=$('#impPrev');if(prev){prev.innerHTML=previewHtml();math(prev)}
+ }catch(e){say('Import failed: '+(e.message||'Could not read PDF or contact AI')+'. Try pasted text if PDF reading failed.')}finally{IMP.busy=false;btn.disabled=false;const current=$('[data-act=impRun]');if(current)current.disabled=false}}
+function impSave(){const P=IMP.parsed;if(!P)return;const pid=`y${P.y}${P.set?'s'+P.set:''}`;const qs=P.qs.filter(q=>q.a!=null||q.mta).map(q=>({id:pid+'q'+q.qn,src:q.keyAI?'a':'v',y:P.y,set:P.set||'',qn:q.qn,s:q.s,tp:q.tp,ty:q.ty,m:q.m,d:q.d,q:q.q,o:q.o,a:q.a==null?null:q.a,mta:!!q.mta,fig:q.fig,sol:q.sol||'',solAI:!!q.solAI,solPDF:!!q.solPDF,keyAI:!!q.keyAI,ref:`GATE CS ${P.y}${P.set?' set '+P.set:''} Q${q.qn}`}));
  if(!qs.length){toast('Nothing to save');return}S['p_'+pid]=qs;save('p_'+pid);if(!S.pidx.includes(pid)){S.pidx.push(pid);save('pidx')}IMP.parsed=null;IMP.open=null;toast(`Saved ${pLabelOf(P.y,P.set)}: ${qs.length} questions`);reRender()}
 
 /* ---------- revision centre ---------- */
